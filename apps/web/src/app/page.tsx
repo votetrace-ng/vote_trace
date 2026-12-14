@@ -56,7 +56,6 @@ export default async function LandingPage() {
           : meta.nationalSummary.registeredPoliticalParties
       }
       partyCount={parties.length}
-      activeProvider={meta.activeProvider}
       categoryLabels={categoryLabels}
       zoneRollups={zoneRollups}
     />

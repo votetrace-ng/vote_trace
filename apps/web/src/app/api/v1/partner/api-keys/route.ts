@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { PARTNER_API_SCOPES } from "@votetrace/shared";
 import { authRepo } from "@/lib/auth-repo";
 import { governanceRepo } from "@/lib/governance-repo";
 
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
       label: String(body.label ?? "Situation Room API Key"),
       scopes: Array.isArray(body.scopes)
         ? body.scopes.map(String)
-        : ["read:coverage", "read:results", "read:discrepancies"],
+        : [...PARTNER_API_SCOPES],
       expiresInDays: body.expiresInDays ? Number(body.expiresInDays) : null,
       actorUserId: citizen.user.id,
       actorRole: citizen.user.role,

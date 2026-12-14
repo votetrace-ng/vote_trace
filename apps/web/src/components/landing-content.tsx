@@ -4,13 +4,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Database,
   FileCheck2,
   GitCompareArrows,
   Lock,
   Scale,
   Search,
-  Shield,
 } from "lucide-react";
 import { tf, type CivicUiStrings } from "@votetrace/shared";
 import { StatusPill, type CivicStatusVariant } from "@/components/status-pill";
@@ -64,34 +62,12 @@ const EVIDENCE_STREAM_SPECS: Array<{
   },
 ];
 
-const API_V1_ENDPOINTS: Array<{
-  method: string;
-  path: string;
-  descKey: keyof CivicUiStrings;
-}> = [
-  { method: "GET", path: "/api/v1/states", descKey: "apiEp1Desc" },
-  { method: "GET", path: "/api/v1/lgas?state_id=24", descKey: "apiEp2Desc" },
-  { method: "GET", path: "/api/v1/wards?lga_id=2401", descKey: "apiEp3Desc" },
-  {
-    method: "GET",
-    path: "/api/v1/polling-units/search?q=24-08-05-012",
-    descKey: "apiEp4Desc",
-  },
-  { method: "GET", path: "/api/v1/parties", descKey: "apiEp5Desc" },
-  {
-    method: "GET",
-    path: "/api/v1/elections/elec-2027-gov-la/candidates?include_history=true",
-    descKey: "apiEp6Desc",
-  },
-];
-
 export interface LandingContentProps {
   totalPollingUnits: number;
   totalWards: number;
   totalLocalGovernments: number;
   registeredPoliticalParties: number;
   partyCount: number;
-  activeProvider: string;
   categoryLabels: string;
   zoneRollups: Array<{
     zone: string;
@@ -108,7 +84,6 @@ export function LandingContent({
   totalLocalGovernments,
   registeredPoliticalParties,
   partyCount,
-  activeProvider,
   categoryLabels,
   zoneRollups,
 }: LandingContentProps) {
@@ -466,61 +441,6 @@ export function LandingContent({
 
       {/* 5. UN SDG IMPACT ALIGNMENT */}
       <SdgAlignmentSection />
-
-      {/* 6. PUBLIC REST API */}
-      <section id="api-explorer">
-        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-12 lg:py-20">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 rounded-tile bg-vt-slate px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-vt-green">
-                <Database className="h-3.5 w-3.5" />
-                <span>{t.apiEyebrow}</span>
-              </div>
-              <h2 className="mt-4 font-sans text-3xl font-bold leading-tight text-vt-white">
-                {t.apiTitle}
-              </h2>
-              <p className="mt-3 font-sans text-sm leading-relaxed text-vt-secondary">
-                {t.apiDesc}
-              </p>
-              <div className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[1.4px] text-vt-hover">
-                <Shield className="h-4 w-4 text-vt-green" />
-                <span>
-                  {t.apiAdapterPrefix} {activeProvider}
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-3 lg:col-span-7">
-              {API_V1_ENDPOINTS.map((ep) => (
-                <a
-                  key={ep.path}
-                  href={ep.path}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col justify-between gap-2 rounded-tile border border-vt-frame bg-vt-slate/60 p-4 transition-colors duration-150 hover:border-vt-green sm:flex-row sm:items-center"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-ledger bg-vt-green px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[1.5px] text-white">
-                        {ep.method}
-                      </span>
-                      <code className="break-all font-mono text-xs font-bold text-vt-white transition-colors duration-150 group-hover:text-vt-hover">
-                        {ep.path}
-                      </code>
-                    </div>
-                    <p className="mt-1.5 font-sans text-xs text-vt-secondary">
-                      {t[ep.descKey]}
-                    </p>
-                  </div>
-                  <span className="shrink-0 font-mono text-[11px] font-bold uppercase tracking-[1.4px] text-vt-green">
-                    {t.apiOpenJson} ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
