@@ -1,0 +1,7 @@
+# Funding platforms for VoteTrace Nigeria (Apache-2.0 open-source civic infrastructure)
+# Enables the "Sponsor" button on https://github.com/votetrace-ng/vote_trace
+
+github: [votetrace-ng]
+# Uncomment once Open Source Collective approves the fiscal host slug:
+# open_collective: votetrace-nigeria
+custom: ["https://votetrace.ng/partners/briefing"]

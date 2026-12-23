@@ -49,6 +49,7 @@
 | 2026-12-10 | Editorial OG Redesign | `9688853` | Replaced dark neon OG assets with daylight Swiss/Editorial print OG card (1200x630, 67.8 KB), aligned dynamic og-card.tsx renderer, and cache-busted DEFAULT_OG_IMAGE to ?v=2. | pnpm typecheck pass; pnpm test 73/73 pass |
 | 2026-12-10 | Shareable Adopt-PU Badge | `9cab51a` | Added zero-PII /adopt/[code] dynamic 1200x630 editorial badge PNG/page, one-tap PNG download and X/WhatsApp share controls on /profile, and ?adopted=1 celebration redirect from /onboarding. | pnpm typecheck pass; pnpm test 74/74 pass |
 | 2026-12-14 | Landing Cleanup & Partner API Audit | `pending` | Removed public REST API explorer section from homepage (landing-content.tsx & page.tsx), audited live Partner API routes and Supabase joins, and defaulted /api/v1/partner/api-keys to all 6 read-only/export scopes (PARTNER_API_SCOPES). | pnpm typecheck pass; pnpm test 74/74 pass; live API curl checks 401/200 |
+| 2026-12-23 | Funding & OSS | `c388086` | Add .github/FUNDING.yml to enable GitHub Sponsors and partner briefing funding links | Verified YAML and git push |
 <!-- TASK_LOG_END -->
 
 ---
