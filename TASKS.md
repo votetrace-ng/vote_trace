@@ -54,6 +54,7 @@
 | 2026-12-24 | Site Trust | `6d11178` | Add factual Cloudflare Project Galileo and Sentry Open Source trust note to footer and partner briefing | typecheck and unit tests passed |
 | 2026-12-24 | Stellar Anchor | `f635f64` | Add Stellar Testnet/Mainnet Merkle Root anchor library, public verifier API, CLI, and tests | Live Testnet tx verified + 76/76 tests passed |
 | 2026-12-24 | BNB Privacy Anchor | `f9421ab` | Add VoteTraceMerkleAnchor.sol, BNB+Nym privacy verifier lib, public API route, and tests | typecheck and 78/78 tests passed |
+| 2026-12-24 | BNB Privacy Anchor | `a08a26a` | Fix deprecated binance.org default RPC URLs to live bnbchain.org endpoints | Verified 0x61/0x38 RPCs, next build, and 78/78 tests |
 <!-- TASK_LOG_END -->
 
 ---

@@ -53,7 +53,7 @@ export function getBnbNetworkConfig(
       network: "bsc-mainnet",
       chainId: 56,
       rpcUrl:
-        process.env.BNB_RPC_URL?.trim() || "https://bsc-dataseed.binance.org",
+        process.env.BNB_RPC_URL?.trim() || "https://bsc-dataseed.bnbchain.org",
       explorerTxBaseUrl: "https://bscscan.com/tx",
     };
   }
@@ -74,7 +74,7 @@ export function getBnbNetworkConfig(
     chainId: 97,
     rpcUrl:
       process.env.BNB_RPC_URL?.trim() ||
-      "https://data-seed-prebsc-1-s1.binance.org:8545",
+      "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
     explorerTxBaseUrl: "https://testnet.bscscan.com/tx",
   };
 }
