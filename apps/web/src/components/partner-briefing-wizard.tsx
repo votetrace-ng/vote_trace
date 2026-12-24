@@ -467,6 +467,9 @@ export function PartnerBriefingWizard({
                   Live Platform: https://votetrace.ng | Codebase:
                   github.com/votetrace-ng/vote_trace (Apache-2.0) | Contact: agboola@votetrace.ng
                 </p>
+                <p className="mt-1 font-mono text-[11px] text-vt-secondary">
+                  Security &amp; Reliability: Protected under Cloudflare Project Galileo and monitored via Sentry Open Source.
+                </p>
               </div>
               <button
                 type="button"

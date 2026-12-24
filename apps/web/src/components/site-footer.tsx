@@ -144,6 +144,10 @@ export function SiteFooter() {
             <span>{t.heroBadge}</span>
           </div>
         </div>
+
+        <p className="mt-4 border-t border-vt-frame/60 pt-4 font-mono text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
+          Infrastructure protected under Cloudflare Project Galileo and monitored via Sentry Open Source. Independent of INEC and all political parties.
+        </p>
       </div>
     </footer>
   );
