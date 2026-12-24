@@ -52,6 +52,7 @@
 | 2026-12-23 | Funding & OSS | `c388086` | Add .github/FUNDING.yml to enable GitHub Sponsors and partner briefing funding links | Verified YAML and git push |
 | 2026-12-23 | Observability | `e5bfd10` | Integrate @sentry/nextjs v11 with client, server, edge hooks and global error boundary | typecheck, tests, next build passed |
 | 2026-12-24 | Site Trust | `6d11178` | Add factual Cloudflare Project Galileo and Sentry Open Source trust note to footer and partner briefing | typecheck and unit tests passed |
+| 2026-12-24 | Stellar Anchor | `f635f64` | Add Stellar Testnet/Mainnet Merkle Root anchor library, public verifier API, CLI, and tests | Live Testnet tx verified + 76/76 tests passed |
 <!-- TASK_LOG_END -->
 
 ---
