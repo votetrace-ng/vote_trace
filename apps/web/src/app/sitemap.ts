@@ -50,14 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.88,
   }));
 
-  // All 36 States + FCT state dashboard views
-  const stateDashboardRoutes: MetadataRoute.Sitemap = Array.from({ length: 37 }, (_, i) => ({
-    url: `${SITE_URL}/dashboard?state_id=${i + 1}`,
-    lastModified: now,
-    changeFrequency: "daily",
-    priority: 0.75,
-  }));
-
   // Programmatic State, LGA (774), and Political Party (22) SEO pages
   const programmaticRoutes: MetadataRoute.Sitemap = [];
   try {
@@ -129,7 +121,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...guideRoutes,
     ...blogRoutes,
-    ...stateDashboardRoutes,
     ...programmaticRoutes,
     ...dynamicRoutes,
   ];
