@@ -348,13 +348,13 @@ export const CIVIC_GUIDES: CivicGuide[] = [
   },
   {
     slug: "nigeria-2027-election-dates-timetable-voting-hours",
-    title: "Nigeria 2027 Election Dates, INEC Timetable & Official Voting Hours",
-    shortTitle: "2027 Election Dates & Timetable",
+    title: "Jan 16 & Feb 6, 2027: Nigeria Election Timetable",
+    shortTitle: "Jan 16 & Feb 6, 2027 Timetable",
     description:
-      "Official dates for Nigeria's 2027 General Elections: Presidential & National Assembly on January 16, 2027, Governorship & State Assembly on February 6, 2027, voting hours (8:30 AM to 2:30 PM), and polling-unit verification checklist.",
+      "Official Nigeria 2027 election timetable: Presidential & NASS on Jan 16, 2027, Governorship & State Assembly on Feb 6, 2027, plus 8:30 AM to 2:30 PM voting hours.",
     category: "2027 TIMETABLE",
     publishedAt: "2026-12-10",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-25",
     readMinutes: 4,
     keywords: [
       "Nigeria 2027 election date",

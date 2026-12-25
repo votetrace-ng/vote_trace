@@ -6,13 +6,15 @@ import { TranslatedPageHeader } from "@/components/translated-page-header";
 import { buildDatasetJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "INEC Polling Unit Lookup (176,846 Units)",
+  title: "2027 Polling Stations & 176,846 Units Lookup",
   description:
-    "Search all 176,846 Nigerian polling units by INEC code (SS-LL-WW-PPP), state, LGA, ward, or location name for the 2027 General Elections.",
+    "Find your 2027 Nigerian election polling station across all 176,846 official INEC polling units by state, LGA, ward, or delimitation code.",
   path: "/polling-units",
   keywords: [
+    "2027 nigerian general election polling stations",
+    "how many polling units do we have in nigeria",
     "INEC polling unit lookup Nigeria",
-    "check polling unit code Nigeria",
+    "check my voting center Nigeria 2027",
     "176846 polling units Nigeria register",
   ],
 });

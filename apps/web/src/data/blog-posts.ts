@@ -991,6 +991,91 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "What to Do If BVAS Fails on Election Day", href: "/blog/election-day-voter-rights-nigeria-what-to-do-if-bvas-fails" },
     ],
   },
+  {
+    slug: "inec-voters-card-validation-pvc-verification-vin-2027",
+    title: "INEC Voter Card Validation & PVC Verification",
+    shortTitle: "Voter Card Validation & VIN Check",
+    description:
+      "How to run INEC voter card validation, verify your PVC status using your VIN or name, decode your delimitation code, and confirm your 2027 polling unit.",
+    category: "Polling Unit Operations",
+    author: "VoteTrace Civic Research Desk",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readMinutes: 5,
+    keywords: [
+      "voters card validation",
+      "voters card verification nigeria",
+      "pvc verification",
+      "pvc status",
+      "voters card verification using vin",
+      "how to check if my pvc is ready for collection",
+      "delimitation in voters card",
+      "vin number on voters card",
+    ],
+    keyTakeaways: [
+      "You can verify your Nigerian voter registration and PVC status online in under 60 seconds on INEC's official portal (cvr.inecnigeria.org) using your State, Surname, First Name, Date of Birth, or 19-character VIN.",
+      "Your Voter Identification Number (VIN) is the 19-character alphanumeric code printed at the top of your PVC or temporary voter slip.",
+      "The Delimitation code (format SS/LL/WW/PPP) on your PVC identifies your exact State, Local Government Area, Ward, and Polling Unit.",
+      "After validating your voter card, look up and adopt your exact polling unit on VoteTrace Nigeria ahead of January 16, 2027.",
+    ],
+    sections: [
+      {
+        id: "how-to-verify-pvc-online",
+        heading: "1. Step-by-Step INEC Voter Card Validation & PVC Verification",
+        paragraphs: [
+          "Before heading to the polls on Saturday, January 16, 2027, every Nigerian voter should confirm that their record is active on the official INEC register and verify where their polling unit is located.",
+        ],
+        bullets: [
+          "Visit INEC's official Continuous Voter Registration portal at cvr.inecnigeria.org or voters.inecnigeria.org.",
+          "Choose verification by Name and Date of Birth, or enter the last digits of your 19-character Voter Identification Number (VIN).",
+          "Confirm your registered State, Local Government Area (LGA), Registration Area (Ward), and exact Polling Unit name and code.",
+          "If your PVC is awaiting pickup, visit your INEC LGA office in person before the December 31, 2026 collection deadline.",
+        ],
+      },
+      {
+        id: "what-delimitation-means",
+        heading: "2. What Does Delimitation Mean on a Nigerian Voter Card?",
+        paragraphs: [
+          "Many voters ask what the Delimitation number printed on their PVC (such as 24/08/05/012) means. It is INEC's unique 4-part geographic address for your polling unit:",
+        ],
+        bullets: [
+          "First 2 digits (SS): Your State code (01 to 37 across 36 states and FCT).",
+          "Second 2 digits (LL): Your Local Government Area (LGA) code.",
+          "Third 2 digits (WW): Your Registration Area (Ward) code.",
+          "Last 3 digits (PPP): Your exact Polling Unit number inside that ward.",
+        ],
+      },
+      {
+        id: "confirm-and-adopt-unit",
+        heading: "3. Adopt Your Verified Polling Unit on VoteTrace Nigeria",
+        paragraphs: [
+          "Once your voter card is validated, type your polling unit name or delimitation code into votetrace.ng/polling-units. Adopting your unit takes 30 seconds, works on any 2G/3G phone in English, Hausa, Yoruba, Igbo, or Pidgin, and helps protect your community's pasted Form EC8A record on Election Day.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I check my PVC status using my VIN number?",
+        answer:
+          "Open INEC's official voter verification portal (cvr.inecnigeria.org), select VIN verification, enter your State, Surname, and VIN digits, and submit to view your active polling unit and card status.",
+      },
+      {
+        question: "What is the VIN number on a Nigerian voter card?",
+        answer:
+          "The VIN (Voter Identification Number) is the 19-character code printed near the top of your Permanent Voter Card (PVC) or temporary registration slip.",
+      },
+      {
+        question: "What does Delimitation mean on my PVC?",
+        answer:
+          "Delimitation is the 4-part code (State / LGA / Ward / Polling Unit) that identifies your exact voting station among Nigeria's 176,846 polling units.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Search All 176,846 Polling Stations", href: "/polling-units" },
+      { label: "PVC Collection Deadline (Dec 31, 2026)", href: "/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc" },
+      { label: "Jan 16 & Feb 6, 2027 Election Timetable", href: "/guides/nigeria-2027-election-dates-timetable-voting-hours" },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

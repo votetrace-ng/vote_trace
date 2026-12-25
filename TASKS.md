@@ -61,6 +61,7 @@
 | 2026-12-25 | Add sticky mobile SEO conversion bar | `57a1b20` | Added dismissible mobile-first SeoConversionBar across all public SEO landing pages with live Jan 16 countdown, Adopt Your Unit CTA, and 1-tap WhatsApp Channel fallback. | Verified |
 | 2026-12-25 | Add llms.txt and IndexNow discovery for Bing and AI engines | `1000eeb` | Added apps/web/public/llms.txt, IndexNow verification key file, and scripts/ping-indexnow.mjs for rapid Bing, ChatGPT Search, Perplexity, Claude, and Gemini discovery. | Verified |
 | 2026-12-25 | Enforce Bing/Google SEO title (<=70) and description (<=160) caps | `20090bc` | Tightened root metadata in layout.tsx and added word-boundary clamping in buildPageMetadata (seo.ts) so every page passes Bing Webmaster SEO/GEO title and meta description length checks. | Verified |
+| 2026-12-25 | Ship GSC P1+P2+P4 SEO wins | `7563351` | Added INEC Voter Card Validation & PVC VIN Verification guide and sharpened click-through titles on /polling-units and the Jan 16 & Feb 6 2027 Timetable guide. | Verified |
 <!-- TASK_LOG_END -->
 
 ---
