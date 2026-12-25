@@ -55,6 +55,7 @@
 | 2026-12-24 | Stellar Anchor | `f635f64` | Add Stellar Testnet/Mainnet Merkle Root anchor library, public verifier API, CLI, and tests | Live Testnet tx verified + 76/76 tests passed |
 | 2026-12-24 | BNB Privacy Anchor | `f9421ab` | Add VoteTraceMerkleAnchor.sol, BNB+Nym privacy verifier lib, public API route, and tests | typecheck and 78/78 tests passed |
 | 2026-12-24 | BNB Privacy Anchor | `a08a26a` | Fix deprecated binance.org default RPC URLs to live bnbchain.org endpoints | Verified 0x61/0x38 RPCs, next build, and 78/78 tests |
+| 2026-12-25 | Holiday OG image and auto-reverting seasonal logo | `39ce21e` | Added 1200x630 holiday OG image, seasonal VoteTraceMark accent gated by isHolidaySeason() (auto-reverts Jan 3, 2027), and scheduled Jan 3 revert cron. | Verified |
 <!-- TASK_LOG_END -->
 
 ---

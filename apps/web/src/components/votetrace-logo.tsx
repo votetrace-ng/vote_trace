@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { isHolidaySeason } from "@/lib/holiday-season";
 
 interface VoteTraceLogoProps {
   variant?: "mark" | "horizontal" | "stacked";
@@ -26,11 +27,12 @@ export function VoteTraceMark({
   className?: string;
 }) {
   const gradId = useId().replace(/:/g, "");
+  const holiday = isHolidaySeason();
   return (
     <svg
       width={size}
       height={size}
-      viewBox="10 8 44 48"
+      viewBox={holiday ? "10 2 44 54" : "10 8 44 48"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -90,7 +92,22 @@ export function VoteTraceMark({
       />
 
       {/* Verification Node Dot */}
-      <circle cx="44" cy="48.5" r="3.2" fill="#008751" />
+      <circle cx="44" cy="48.5" r="3.2" fill={holiday ? "#F59E0B" : "#008751"} />
+
+      {/* Festive Holiday Accent (auto-reverts Jan 3, 2027) */}
+      {holiday && (
+        <g>
+          {/* Crisp Festive Cap perched on top arch */}
+          <path
+            d="M21 15.5C24.5 7.5 34.5 4.2 44.5 9.8C41.2 11.4 39.2 13.4 38.4 15.8L21 15.5Z"
+            fill="#B91C1C"
+          />
+          {/* White Fur Trim */}
+          <rect x="19.5" y="13.4" width="21" height="4.2" rx="2.1" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1" />
+          {/* Warm Gold Pom-Pom / Star */}
+          <circle cx="45.2" cy="10.2" r="2.7" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="0.9" />
+        </g>
+      )}
     </svg>
   );
 }
