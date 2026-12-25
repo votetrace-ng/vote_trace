@@ -57,6 +57,7 @@
 | 2026-12-24 | BNB Privacy Anchor | `a08a26a` | Fix deprecated binance.org default RPC URLs to live bnbchain.org endpoints | Verified 0x61/0x38 RPCs, next build, and 78/78 tests |
 | 2026-12-25 | Holiday OG image and auto-reverting seasonal logo | `39ce21e` | Added 1200x630 holiday OG image, seasonal VoteTraceMark accent gated by isHolidaySeason() (auto-reverts Jan 3, 2027), and scheduled Jan 3 revert cron. | Verified |
 | 2026-12-25 | Remove non-canonical state_id URLs from sitemap.xml | `717add7` | Removed 37 /dashboard?state_id=1..37 non-canonical query URLs from apps/web/src/app/sitemap.ts so sitemap.xml only lists canonical URLs. | Verified |
+| 2026-12-25 | Expand 2027 Election SEO guides and arm periodic SEO cron | `b038bc6` | Added 3 high-intent 2027 briefings (PVC Dec 31 deadline, 18-party INEC final presidential list, 8:30 AM to 2:30 PM voting & BVAS rules), expanded CORE_SEO_KEYWORDS, and armed 3-day periodic SEO research cron. | Verified |
 <!-- TASK_LOG_END -->
 
 ---

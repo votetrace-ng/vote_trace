@@ -754,6 +754,243 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Read Methodology & Trust Charter", href: "/methodology" },
     ],
   },
+  {
+    slug: "inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc",
+    title: "INEC PVC Collection Deadline (Dec 31, 2026) & Downloadable PVC Guide for Jan 16, 2027",
+    shortTitle: "PVC Collection Deadline & Downloadable Slip",
+    description:
+      "Complete guide to collecting your Permanent Voter Card (PVC) at INEC LGA offices before the December 31, 2026 deadline, using the official Downloadable PVC option on cvr.inecnigeria.org, and confirming your polling unit before January 16, 2027.",
+    category: "Polling Unit Operations",
+    author: "VoteTrace Civic Research Desk",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readMinutes: 6,
+    keywords: [
+      "INEC PVC collection deadline December 31 2026",
+      "how to collect PVC Nigeria 2027",
+      "INEC downloadable PVC cvr.inecnigeria.org",
+      "can I vote without PVC Nigeria 2027",
+      "INEC LGA office PVC collection",
+      "check voter status VIN Nigeria 2027",
+      "katin zabe PVC 2027 Najeriya",
+    ],
+    keyTakeaways: [
+      "Physical PVC collection at INEC Local Government Area (LGA) and FCT Area Council offices runs through December 31, 2026 ahead of the January 16, 2027 elections.",
+      "Voters who applied for transfers or updates and faced card printing delays can verify and access official Downloadable PVC guidance through INEC's portal (cvr.inecnigeria.org).",
+      "Proxy collection is strictly prohibited: you must collect your own PVC in person with your temporary voter slip or valid identification.",
+      "Once your PVC is in hand, locate and adopt your exact polling unit on VoteTrace Nigeria so your community has verified Form EC8A documentation on Election Day.",
+    ],
+    sections: [
+      {
+        id: "pvc-collection-timeline",
+        heading: "1. Official INEC PVC Collection Schedule Ahead of January 16, 2027",
+        paragraphs: [
+          "Following ward-level distribution from December 7 to December 13, 2026, INEC moved nationwide PVC collection back to all 774 Local Government Area (LGA) offices and FCT Area Council offices through December 31, 2026.",
+          "Do not wait until the final afternoon. Visit the INEC LGA office where you registered or transferred your voter record, bring your registration slip (or VIN/date of birth details), and collect your physical card in person.",
+        ],
+        bullets: [
+          "Presidential & National Assembly Election: Saturday, January 16, 2027.",
+          "Governorship & State Houses of Assembly Election: Saturday, February 6, 2027.",
+          "Proxy collection is not allowed: no family member or agent can collect your PVC on your behalf.",
+        ],
+      },
+      {
+        id: "downloadable-pvc-option",
+        heading: "2. What If Your Transferred or Updated Physical PVC Is Delayed?",
+        paragraphs: [
+          "To prevent eligible citizens who completed voter transfers or record updates from being disenfranchised by physical card printing backlogs, INEC introduced official Downloadable PVC guidance via its Continuous Voter Registration portal (cvr.inecnigeria.org).",
+          "Always verify your Voter Identification Number (VIN), State, LGA, Registration Area (Ward), and Polling Unit code directly on INEC's official portal before Election Day, and never share personal credentials on unofficial third-party links.",
+        ],
+      },
+      {
+        id: "adopt-your-polling-unit",
+        heading: "3. Next Step After Collecting Your PVC: Adopt Your Polling Unit",
+        paragraphs: [
+          "Your PVC lists your exact Polling Unit code (for example, 24/08/05/012). You can search that exact polling unit across all 176,846 Nigerian polling units on VoteTrace Nigeria in English, Hausa, Yoruba, Igbo, or Pidgin.",
+          "By adopting your polling unit before January 16, you help ensure that when votes are counted publicly and pasted on Form EC8A, an independent, tamper-proof SHA-256 record is preserved for all citizens to verify.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When is the final deadline for INEC PVC collection before the 2027 elections?",
+        answer:
+          "INEC's LGA-level PVC collection schedule runs through December 31, 2026 ahead of the January 16, 2027 Presidential and National Assembly elections.",
+      },
+      {
+        question: "Can someone else collect my PVC for me at the INEC office?",
+        answer:
+          "No. INEC strictly prohibits proxy PVC collection. Every registered voter must appear in person to collect their card.",
+      },
+      {
+        question: "How do I check my polling unit before January 16, 2027?",
+        answer:
+          "Check your voter status on cvr.inecnigeria.org using your name, state, and date of birth, then look up and adopt your exact polling unit on votetrace.ng/polling-units.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Search All 176,846 Polling Units", href: "/polling-units" },
+      { label: "Browse All 37 States & 774 LGAs", href: "/elections" },
+      { label: "Read 2027 Election Voting Rules", href: "/blog/nigeria-2027-election-day-voting-hours-queue-rule-step-by-step" },
+    ],
+  },
+  {
+    slug: "nigeria-2027-presidential-candidates-final-inec-list-18-parties",
+    title: "2027 Nigeria Presidential Candidates: Complete INEC Final List Across All 18 Political Parties",
+    shortTitle: "2027 Presidential Candidates (18 Parties)",
+    description:
+      "Non-partisan reference guide to all 18 political parties and presidential/vice-presidential tickets published on INEC's final list for the Saturday, January 16, 2027 Nigerian Presidential Election.",
+    category: "Constituencies & Ballots",
+    author: "VoteTrace Civic Research Desk",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readMinutes: 6,
+    keywords: [
+      "Nigeria 2027 presidential candidates final INEC list",
+      "18 political parties 2027 Nigeria election",
+      "who is running for president Nigeria 2027",
+      "APC Tinubu Shettima 2027",
+      "ADC Atiku Amaechi 2027",
+      "NDC Peter Obi Kwankwaso 2027",
+      "PDP LP SDP AAC APM PRP 2027 presidential candidates",
+      "INEC final list of candidates January 16 2027",
+    ],
+    keyTakeaways: [
+      "INEC published the final list of presidential and vice-presidential candidates across 18 political parties for Saturday, January 16, 2027.",
+      "Under Nigerian electoral law, voters thumbprint beside their chosen political party logo on the ballot paper rather than writing a candidate's name.",
+      "VoteTrace Nigeria is strictly non-partisan: we endorse no party or candidate and provide equal, open polling-unit Form EC8A verification for every party on the ballot.",
+    ],
+    sections: [
+      {
+        id: "final-presidential-tickets",
+        heading: "1. Presidential & Vice-Presidential Tickets on INEC's 2027 Final List",
+        paragraphs: [
+          "Ahead of the January 16, 2027 Presidential and National Assembly elections, INEC released the final register of presidential candidates and running mates nominated by registered political parties. Voters should verify their preferred party's official logo before entering the voting cubicle.",
+        ],
+        bullets: [
+          "APC (All Progressives Congress): Bola Ahmed Tinubu / Kashim Shettima",
+          "ADC (African Democratic Congress): Atiku Abubakar / Chibuike Rotimi Amaechi",
+          "NDC (Nigerian Democratic Congress): Peter Obi / Mohammed Rabiu Kwankwaso",
+          "PDP (Peoples Democratic Party): Sandy Ojang Onor / Babangida Umaru",
+          "LP (Labour Party): Sunday Chibuzo Okereke / Hajja Bintu Konto",
+          "SDP (Social Democratic Party): Adewole Ebenezer Adebayo / Usman Muhammed Bugaje",
+          "AAC (African Action Congress): Omoyele Sowore / Haruna Garba Magashi",
+          "APM (Allied Peoples Movement): Oluseyi Abiodun Makinde / Lawal Daura Musa",
+          "PRP (Peoples Redemption Party): Donald Duke / Sule Mohammed",
+          "Additional Parties on Ballot: ADP (Abbas-Bin Aliyu / Chinazam Ike), APP (Kabirur Yusuf / Peace Egobia Ofordile), ARU (Rufai Adekunle Omo-Aje / Hussaini Shethu), BP (Sunday Adenuga / Usman Turaki Mustapha), DLA (Moses Olusoji Adebisi / Nafisat Usaku Abubakar), NDP (Ada Elizabeth Fredrick Okwori / Uchenna Anthony Chukwuemeka), NRM (Nkem Esther Okereke / Nasir Muhammed Sulaiman), YPP (Peter Ada Agada / Patience Ndidi Key), ZLP (Daniel Daberechukwu Nwanyawu / Khalid Hassan), plus AA status noted under court order.",
+        ],
+      },
+      {
+        id: "how-ballot-paper-works",
+        heading: "2. Important Ballot Paper Reminder for January 16, 2027",
+        paragraphs: [
+          "Nigerian presidential ballot papers display political party acronyms and logos (not candidate photographs or names). Because several party acronyms look similar at a glance (such as ADC, ADP, APC, APM, APP, NDC, NDP, and PDP), inspect the party symbol carefully before placing a single clean thumbprint inside your chosen box.",
+          "For full party profiles and candidate directory filters across federal and state races, visit the interactive Candidates and Political Parties pages on VoteTrace Nigeria.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many political parties are contesting the 2027 Nigerian Presidential Election?",
+        answer:
+          "INEC's final presidential candidate list features 18 political parties with cleared presidential and vice-presidential tickets for the January 16, 2027 ballot (with AA remarks noted under court orders).",
+      },
+      {
+        question: "Are candidate names or photos printed on Nigerian presidential ballot papers?",
+        answer:
+          "No. Nigerian ballot papers display political party logos and acronyms. Voters should confirm their chosen party's exact acronym and logo before voting.",
+      },
+      {
+        question: "Does VoteTrace Nigeria endorse any candidate or declare election winners?",
+        answer:
+          "No. VoteTrace Nigeria is strictly non-partisan and independent of INEC and all political parties. Only INEC has legal authority to declare election winners.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Explore 2027 Candidates Directory", href: "/candidates" },
+      { label: "View All Registered Political Parties", href: "/parties" },
+      { label: "Read the 25% in 24 States Constitutional Rule", href: "/blog/how-to-win-presidential-election-nigeria-25-percent-rule-2027" },
+    ],
+  },
+  {
+    slug: "nigeria-2027-election-day-voting-hours-queue-rule-step-by-step",
+    title: "2027 Nigeria Election Voting Time, BVAS Accreditation & Step-by-Step Rules (8:30 AM to 2:30 PM)",
+    shortTitle: "2027 Voting Hours & BVAS Rules",
+    description:
+      "Everything Nigerian voters need to know for Saturday, January 16 and February 6, 2027: official 8:30 AM to 2:30 PM voting hours, the 2:30 PM queue rule, BVAS fingerprint and facial accreditation, and lawful Form EC8A observation.",
+    category: "Polling Unit Operations",
+    author: "VoteTrace Civic Research Desk",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readMinutes: 6,
+    keywords: [
+      "Nigeria 2027 election voting time 8:30 AM 2:30 PM",
+      "INEC 2:30 PM queue rule Nigeria",
+      "how to vote Nigeria 2027 step by step",
+      "BVAS fingerprint and facial recognition rules",
+      "can I take photo of Form EC8A at polling unit",
+      "Nigeria election day rules dos and donts 2027",
+    ],
+    keyTakeaways: [
+      "Polling units open at 8:30 AM and close at 2:30 PM on Saturday, January 16, 2027 and Saturday, February 6, 2027.",
+      "Under INEC's 2:30 PM queue rule, every accredited voter already standing in the queue by 2:30 PM is legally entitled to vote even if clearing the queue continues past 2:30 PM.",
+      "Accreditation and voting happen simultaneously using the BVAS (fingerprint scan first, with automatic facial recognition fallback).",
+      "Phones are banned inside the private voting cubicle, but after votes are counted publicly and Form EC8A is pasted on the wall, citizens may lawfully document the public pasted sheet.",
+    ],
+    sections: [
+      {
+        id: "official-voting-hours",
+        heading: "1. Official Voting Hours & The 2:30 PM Queue Rule",
+        paragraphs: [
+          "Across all 176,846 polling units nationwide, accreditation and voting run simultaneously from 8:30 AM to 2:30 PM. Arriving early (between 8:00 AM and 10:00 AM) helps avoid midday queues and gives you time to confirm your name on the posted voter register.",
+          "If you join the queue before 2:30 PM, an INEC security officer or poll clerk stands behind the last voter in line at 2:30 PM. Everyone ahead of that point retains the legal right to be accredited and vote.",
+        ],
+      },
+      {
+        id: "bvas-accreditation-and-ballot-steps",
+        heading: "2. Step-by-Step Guide From Queue to Ballot Box",
+        paragraphs: [
+          "Understanding the exact polling-unit flow prevents spoiled ballots and unnecessary delays.",
+        ],
+        bullets: [
+          "Step 1 (BVAS Verification): Present your PVC to APO II for barcode/QR scan and biometric check (fingerprint first, facial recognition fallback if fingerprints fail).",
+          "Step 2 (Register Check & Ballot): APO I checks your name on the printed voter register, applies indelible ink, and hands you stamped, signed ballot papers.",
+          "Step 3 (Private Cubicle): Enter the voting booth alone (no phones or cameras inside the cubicle), thumbprint cleanly inside one party's box without smudging across lines, and fold vertically inward.",
+          "Step 4 (Drop & Observe): Drop your folded ballot into the transparent ballot box. You may remain peacefully at a safe distance to observe open ballot counting and public announcement of Form EC8A.",
+        ],
+      },
+      {
+        id: "documenting-pasted-ec8a",
+        heading: "3. Lawfully Documenting the Pasted Form EC8A Sheet",
+        paragraphs: [
+          "After counting finishes, the Presiding Officer announces the scores aloud, completes and signs Form EC8A with party agents, uploads it to INEC IReV via BVAS, and pastes a public copy on the polling-unit wall.",
+          "Citizens who adopted their polling unit on VoteTrace Nigeria can photograph that publicly pasted Form EC8A sheet. VoteTrace automatically strips smartphone GPS/EXIF metadata on your device, seals the image with SHA-256 cryptography, and queues it safely offline if mobile networks are congested.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What time do polling units open and close in Nigeria's 2027 elections?",
+        answer:
+          "Polling units open at 8:30 AM and close at 2:30 PM. Anyone already in the queue by 2:30 PM is legally allowed to vote.",
+      },
+      {
+        question: "What happens if the BVAS cannot read my fingerprint?",
+        answer:
+          "The BVAS automatically falls back to facial recognition. If both fingerprint and facial authentication fail, INEC guidelines do not permit manual accreditation.",
+      },
+      {
+        question: "Is it legal to take a photo of the pasted Form EC8A result sheet?",
+        answer:
+          "Yes, photographing the publicly pasted Form EC8A sheet after counting is finished is lawful. However, taking phones or cameras inside the private voting cubicle while marking your ballot is strictly prohibited.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Adopt Your Polling Unit Before Jan 16", href: "/polling-units" },
+      { label: "Check PVC Collection Deadline (Dec 31)", href: "/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc" },
+      { label: "What to Do If BVAS Fails on Election Day", href: "/blog/election-day-voter-rights-nigeria-what-to-do-if-bvas-fails" },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

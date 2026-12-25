@@ -47,6 +47,14 @@ export const CORE_SEO_KEYWORDS = [
   "Ntuli aka Naijiria 2027 nsonaazu",
   "Otu esi acho ebe vootu gi",
   "How to find my polling unit Nigeria Pidgin",
+  "INEC PVC collection deadline December 31 2026",
+  "INEC downloadable PVC cvr.inecnigeria.org",
+  "Nigeria 2027 presidential candidates final INEC list 18 parties",
+  "Nigeria 2027 election voting time 8:30 AM 2:30 PM",
+  "INEC 2:30 PM queue rule Nigeria 2027",
+  "APC ADC NDC PDP LP SDP AAC APM 2027 presidential election",
+  "how to vote Nigeria 2027 step by step BVAS",
+  "can I take photo of Form EC8A Nigeria election",
 ];
 
 export function buildPageMetadata(input: {
