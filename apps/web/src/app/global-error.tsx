@@ -12,6 +12,20 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     Sentry.captureException(error);
+    try {
+      void fetch("/api/v1/telemetry/client-error", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: error?.message || "Unexpected client error",
+          digest: error?.digest || "",
+          pathname: typeof window !== "undefined" ? window.location.pathname : "/",
+        }),
+      });
+    } catch {
+      // Never throw inside global error boundary
+    }
   }, [error]);
 
   return (
