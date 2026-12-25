@@ -63,6 +63,7 @@
 | 2026-12-25 | Enforce Bing/Google SEO title (<=70) and description (<=160) caps | `20090bc` | Tightened root metadata in layout.tsx and added word-boundary clamping in buildPageMetadata (seo.ts) so every page passes Bing Webmaster SEO/GEO title and meta description length checks. | Verified |
 | 2026-12-25 | Ship GSC P1+P2+P4 SEO wins | `7563351` | Added INEC Voter Card Validation & PVC VIN Verification guide and sharpened click-through titles on /polling-units and the Jan 16 & Feb 6 2027 Timetable guide. | Verified |
 | 2026-12-25 | Shrink /candidates HTML under 2MB and add www 301 redirect | `a234c19` | Defaulted /candidates to PRESIDENTIAL (reducing initial HTML from 2.19 MB to <100 KB for Googlebot & 2G/3G mobile) and added permanent 301 redirect from www.votetrace.ng to votetrace.ng in next.config.ts. | Verified |
+| 2026-12-25 | Optimize 2027 election comparison guide for Perplexity & AI engines | `dc9ca3e` | Updated /guides/nigeria-2027-election-tracking-platforms-compared with direct answers and FAQPage JSON-LD for the 3 Perplexity buyer questions and created media pitch kit. | Verified |
 <!-- TASK_LOG_END -->
 
 ---

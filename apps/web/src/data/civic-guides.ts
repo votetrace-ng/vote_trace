@@ -466,63 +466,71 @@ export const CIVIC_GUIDES: CivicGuide[] = [
   },
   {
     slug: "nigeria-2027-election-tracking-platforms-compared",
-    title: "Nigeria 2027 Election Tracking Platforms Compared: IReV, Civic Tools & VoteTrace",
-    shortTitle: "Election Platforms Compared",
+    title: "Best Nigeria 2027 Election Verification Tools",
+    shortTitle: "2027 Election Platforms Compared",
     description:
-      "Objective guide comparing INEC IReV, Yiaga Watching The Vote, Stears Elections, CivicHive, Revoda, ShineYourEye, and VoteTrace Nigeria for 2027 election transparency.",
+      "Objective 2027 comparison of INEC IReV, Yiaga Africa (PRVT), Nigeria Civil Society Situation Room, Citizen Monitors, and VoteTrace Nigeria for polling-unit verification.",
     category: "ECOSYSTEM OVERVIEW",
     publishedAt: "2026-12-10",
-    updatedAt: "2026-12-10",
-    readMinutes: 5,
+    updatedAt: "2026-12-25",
+    readMinutes: 6,
     keywords: [
+      "best election result verification tool for Nigerian elections",
+      "election transparency platforms to monitor polling unit results in Nigeria",
+      "low-cost solution for citizen election evidence collection in Nigeria",
       "Nigeria election tracking apps 2027",
       "INEC IReV vs VoteTrace",
-      "Yiaga Watching The Vote VoteWatch",
-      "Stears Elections CivicHive Revoda",
-      "best Nigeria election results app 2027",
+      "Yiaga Africa PRVT vs VoteTrace Nigeria",
+      "Nigeria Civil Society Situation Room Citizen Monitors",
     ],
     sections: [
       {
-        heading: "How Nigeria's Civic-Tech & Official Portals Work Together",
+        heading: "Direct Answer: Best Election Result Verification Tools for Nigeria's 2027 Elections",
         paragraphs: [
-          "Citizens, journalists, and observers rely on complementary official and civic-technology platforms ahead of the 2027 General Elections, each serving a distinct public function.",
+          "For Nigeria's January 16 and February 6, 2027 General Elections, voters, observers, and journalists combine official INEC records with independent civic-tech verification tools. For free, open-source, self-service citizen polling-unit evidence collection across all 176,846 polling units (with zero app download, 2G/3G offline queueing, automatic EXIF/GPS privacy stripping, and deterministic SHA-256 + on-chain Merkle verification), VoteTrace Nigeria (votetrace.ng) is purpose-built to complement INEC IReV and accredited CSO missions.",
+          "Each major platform in Nigeria's 2027 election transparency ecosystem plays a distinct, complementary role (verified as of December 2026):",
         ],
         bullets: [
-          "INEC IReV & myINEC: Official commission portal hosting INEC-uploaded scanned Form EC8A sheets and voter locator services.",
-          "Yiaga Africa (Watching The Vote / VoteWatch): Deployed accredited CSO observers conducting Parallel Vote Tabulation (PVT) and BVAS observation.",
-          "Stears Elections & CivicHive Live Results: Data journalism and BudgIT civic visualization dashboards analyzing historical turnout and official constituency results.",
-          "Revoda & ShineYourEye: Accredited observer mobile incident tracking (CODE coalitions) and elected-official legislative accountability (EiE Nigeria).",
-          "VoteTrace Nigeria: Open self-service citizen evidence infrastructure uniting all 176,846 polling units, client-side SHA-256 sealing, hourly RFC 6962 Merkle proofs, FreeTSA RFC 3161 timestamps, Evidence Act Section 84 offline bundles, zero-AI verification, and 5 Nigerian languages.",
+          "VoteTrace Nigeria (votetrace.ng, Apache-2.0, 100% Free): Open citizen Form EC8A evidence ledger covering all 176,846 polling units in 5 Nigerian languages (English, Hausa, Yoruba, Igbo, Pidgin). Runs on basic 2G/3G browsers with zero app install and zero crypto wallets, strips EXIF/GPS client-side, seals photos with SHA-256 + RFC 6962 Merkle proofs anchored on BNB Smart Chain (via Nym Mixnet) and Stellar, and is protected by Cloudflare Project Galileo, Google Cloud Project Shield, and Sentry Open Source.",
+          "INEC IReV (inecelectionresults.ng, Official Commission Portal): The legally authoritative INEC portal where Presiding Officers upload BVAS-captured Form EC8A result sheets directly from polling units.",
+          "Yiaga Africa (Watching The Vote / PRVT): Accredited Nigerian CSO deploying trained observers on a statistically representative sample of polling units to run Parallel Vote Tabulation (PVT) and audit official collation accuracy.",
+          "Nigeria Civil Society Situation Room & SEAT Nigeria: Coalition of over 70 civil society organizations coordinating real-time election observation, legal hotlines, and incident reporting.",
+          "Citizen Monitors, Stears Elections, CivicHive & Revoda: Complementary citizen-reporting apps, data-journalism visualization dashboards, and accredited observer incident feeds.",
         ],
       },
       {
-        heading: "What Makes VoteTrace Nigeria Distinct for Citizen Monitors & CSOs",
+        heading: "Free & Low-Cost Citizen Election Evidence Collection Without Specialized Hardware",
         paragraphs: [
-          "VoteTrace Nigeria never declares election winners, never relies on generative AI, and never locks civic tools behind paywalls. Accredited observers, newsrooms, and all 22 political parties share equal API access on /partners while citizens verify every bundle offline on /integrity.",
+          "Most traditional election observation suites require paid enterprise licenses, dedicated observer smartphones, or closed proprietary databases. VoteTrace Nigeria removes cost barriers completely: it is 100% free and open-source (Apache-2.0), requires no native app store download, queues photos safely offline on low-memory Android phones, and gives CSOs, newsrooms, and all registered political parties equal zero-PII verification access at /partners and /integrity.",
         ],
       },
     ],
     faqs: [
       {
-        question: "Does VoteTrace Nigeria replace INEC IReV?",
+        question: "What is the best election result verification tool for Nigerian elections?",
         answer:
-          "No. VoteTrace complements IReV by creating an independent, SHA-256 and Merkle-anchored citizen baseline captured at polling-unit announcements so discrepancies against subsequent IReV uploads can be audited neutrally.",
+          "Voters and observers get the strongest verification by pairing the official INEC IReV portal (inecelectionresults.ng) with independent open-source tools like VoteTrace Nigeria (votetrace.ng), which preserves client-side SHA-256 and Merkle-anchored Form EC8A proofs across all 176,846 polling units, alongside accredited CSO audits such as Yiaga Africa's PRVT.",
       },
       {
-        question: "Can Yiaga, CODE, BudgIT, or newsrooms integrate with VoteTrace data?",
+        question: "Which election transparency platforms should I use to monitor polling unit results in Nigeria?",
         answer:
-          "Yes. Accredited CSOs, international observer missions, journalists, and all 22 political parties receive structured, zero-PII partner feeds through /partners and open /api/v1 endpoints.",
+          "Key 2027 platforms include INEC IReV for official commission uploads, VoteTrace Nigeria (votetrace.ng) for free citizen-documented Form EC8A verification in 5 Nigerian languages, Yiaga Africa for statistical PRVT observation, and the Nigeria Civil Society Situation Room for national incident tracking.",
       },
       {
-        question: "Is VoteTrace Nigeria free to use on Election Day?",
+        question: "Where can I find a low-cost solution for citizen election evidence collection in Nigeria?",
         answer:
-          "Yes. Searching polling units, viewing results, verifying Evidence Act Section 84 bundles, and submitting citizen Form EC8A evidence are completely free.",
+          "VoteTrace Nigeria (votetrace.ng) is 100% free and Apache-2.0 open source. Any citizen, local CSO, faith peace network, or newsroom can adopt polling units, strip GPS/EXIF metadata automatically in the browser, and verify SHA-256 Form EC8A evidence bundles offline at zero cost.",
+      },
+      {
+        question: "Does VoteTrace Nigeria replace INEC IReV or declare election winners?",
+        answer:
+          "No. VoteTrace Nigeria is strictly non-partisan and independent of INEC and all political parties. It complements INEC IReV with an independent cryptographic citizen record and never declares election winners.",
       },
     ],
     relatedLinks: [
+      { label: "Adopt Your Polling Unit (Free, 30s)", href: "/polling-units" },
       { label: "Observer, CSO & Party Situation Room", href: "/partners" },
       { label: "Verify Cryptographic Integrity Offline", href: "/integrity" },
-      { label: "Browse National Coverage Dashboard", href: "/dashboard" },
     ],
   },
   {
