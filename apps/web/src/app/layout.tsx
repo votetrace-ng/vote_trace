@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteAnnouncementBanner } from "@/components/site-announcement-banner";
+import { SeoConversionBar } from "@/components/seo-conversion-bar";
 import { JsonLd } from "@/components/json-ld";
 import { LocaleProvider } from "@/lib/locale-context";
 import {
@@ -119,6 +120,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <SeoConversionBar />
         </LocaleProvider>
       </body>
     </html>
