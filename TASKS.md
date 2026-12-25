@@ -65,6 +65,7 @@
 | 2026-12-25 | Shrink /candidates HTML under 2MB and add www 301 redirect | `a234c19` | Defaulted /candidates to PRESIDENTIAL (reducing initial HTML from 2.19 MB to <100 KB for Googlebot & 2G/3G mobile) and added permanent 301 redirect from www.votetrace.ng to votetrace.ng in next.config.ts. | Verified |
 | 2026-12-25 | Optimize 2027 election comparison guide for Perplexity & AI engines | `dc9ca3e` | Updated /guides/nigeria-2027-election-tracking-platforms-compared with direct answers and FAQPage JSON-LD for the 3 Perplexity buyer questions and created media pitch kit. | Verified |
 | 2026-12-25 | Log GlobalError crashes to Super Admin Dashboard and email alerts | `bd7b716` | Added POST /api/v1/telemetry/client-error (rate-limited, zero-PII, writes CLIENT_RUNTIME_ERROR to audit_events and sends deduplicated Brevo alert emails to agboola@votetrace.ng) wired into global-error.tsx. | Verified |
+| 2026-12-25 | Restore default OG image and add holiday favicon | `17ba037` | Restored DEFAULT_OG_IMAGE to /og/votetrace-default.jpg?v=4, removed holiday OG image, kept Christmas VoteTraceMark logo, and added auto-reverting festive holiday favicons (ICO/SVG/PNGs). | Verified |
 <!-- TASK_LOG_END -->
 
 ---

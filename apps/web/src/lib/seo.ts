@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isHolidaySeason } from "@/lib/holiday-season";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://votetrace.ng"
@@ -8,9 +7,7 @@ export const SITE_URL = (
 export const SITE_NAME = "VoteTrace Nigeria";
 export const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029Vb9VvfZKAwEc4T3ed30y";
-export const DEFAULT_OG_IMAGE = isHolidaySeason()
-  ? "/og/votetrace-holiday-2026.jpg?v=3"
-  : "/og/votetrace-default.jpg?v=2";
+export const DEFAULT_OG_IMAGE = "/og/votetrace-default.jpg?v=4";
 
 export const CORE_SEO_KEYWORDS = [
   "VoteTrace Nigeria",

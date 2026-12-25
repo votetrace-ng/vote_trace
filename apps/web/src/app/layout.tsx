@@ -7,6 +7,7 @@ import { SiteAnnouncementBanner } from "@/components/site-announcement-banner";
 import { SeoConversionBar } from "@/components/seo-conversion-bar";
 import { JsonLd } from "@/components/json-ld";
 import { LocaleProvider } from "@/lib/locale-context";
+import { isHolidaySeason } from "@/lib/holiday-season";
 import {
   CORE_SEO_KEYWORDS,
   DEFAULT_OG_IMAGE,
@@ -43,18 +44,31 @@ export const metadata: Metadata = {
       "application/rss+xml": "/blog/rss.xml",
     },
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
-      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
-    ],
-    shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
-  },
+  icons: isHolidaySeason()
+    ? {
+        icon: [
+          { url: "/icons/holiday-icon.svg?v=2", type: "image/svg+xml" },
+          { url: "/icons/holiday-favicon.ico?v=2", sizes: "48x48", type: "image/x-icon" },
+          { url: "/icons/holiday-icon-48.png?v=2", sizes: "48x48", type: "image/png" },
+          { url: "/icons/holiday-icon-96.png?v=2", sizes: "96x96", type: "image/png" },
+          { url: "/icons/holiday-icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+          { url: "/icons/holiday-icon-32.png?v=2", sizes: "32x32", type: "image/png" },
+        ],
+        shortcut: [{ url: "/icons/holiday-favicon.ico?v=2", type: "image/x-icon" }],
+        apple: [{ url: "/icons/holiday-icon-192.png?v=2", sizes: "192x192", type: "image/png" }],
+      }
+    : {
+        icon: [
+          { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+          { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+          { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
+          { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+          { url: "/icon.svg", type: "image/svg+xml" },
+          { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+        ],
+        shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
+        apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+      },
   openGraph: {
     title: "VoteTrace Nigeria | 2027 Election Evidence & Transparency",
     description:
