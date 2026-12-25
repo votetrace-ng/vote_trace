@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: "VoteTrace Nigeria | 2027 Citizen Election Evidence & Transparency",
+    default: "VoteTrace Nigeria | 2027 Election Evidence & Transparency",
     template: "%s | VoteTrace Nigeria",
   },
   description:
-    "Track citizen-documented Form EC8A polling-unit results across Nigeria's 176,846 polling units, verify SHA-256 evidence, and compare official INEC collation records.",
+    "Track citizen-documented Form EC8A results across Nigeria's 176,846 polling units, verify SHA-256 proofs, and compare official INEC collation records.",
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "VoteTrace Nigeria | 2027 Citizen Election Evidence & Transparency",
+    title: "VoteTrace Nigeria | 2027 Election Evidence & Transparency",
     description:
-      "Track citizen-documented Form EC8A polling-unit results across Nigeria's 176,846 polling units, verify SHA-256 evidence, and compare official INEC collation records.",
+      "Track citizen-documented Form EC8A results across Nigeria's 176,846 polling units, verify SHA-256 proofs, and compare official INEC collation records.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_NG",
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VoteTrace Nigeria | 2027 Citizen Election Evidence & Transparency",
+    title: "VoteTrace Nigeria | 2027 Election Evidence & Transparency",
     description:
-      "Track citizen-documented Form EC8A polling-unit results across 176,846 Nigerian polling units, verify SHA-256 proofs, and audit official INEC collation records.",
+      "Track citizen-documented Form EC8A results across Nigeria's 176,846 polling units, verify SHA-256 proofs, and compare official INEC collation records.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

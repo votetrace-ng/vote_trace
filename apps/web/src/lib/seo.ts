@@ -57,6 +57,15 @@ export const CORE_SEO_KEYWORDS = [
   "can I take photo of Form EC8A Nigeria election",
 ];
 
+function clampSeoText(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const cut = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.replace(/[,:;.\-]+$/, "").trim()}.`;
+}
+
 export function buildPageMetadata(input: {
   title: string;
   description: string;
@@ -71,10 +80,13 @@ export function buildPageMetadata(input: {
   const ogAlt =
     input.ogAlt ||
     "VoteTrace Nigeria Index Fingerprint Logo and 2027 Citizen Election Evidence Ledger";
+  // Root layout template appends " | VoteTrace Nigeria" (20 chars); keep total <= 69 chars for Bing/Google.
+  const safeTitle = clampSeoText(input.title, 49).replace(/\.$/, "");
+  const safeDescription = clampSeoText(input.description, 156);
 
   return {
-    title: input.title,
-    description: input.description,
+    title: safeTitle,
+    description: safeDescription,
     keywords: input.keywords
       ? [...input.keywords, "VoteTrace Nigeria", "2027 Nigerian General Elections"]
       : undefined,
@@ -85,8 +97,8 @@ export function buildPageMetadata(input: {
       ? { index: false, follow: false, nocache: true }
       : { index: true, follow: true },
     openGraph: {
-      title: `${input.title} | ${SITE_NAME}`,
-      description: input.description,
+      title: `${safeTitle} | ${SITE_NAME}`,
+      description: safeDescription,
       url: canonicalPath,
       siteName: SITE_NAME,
       locale: "en_NG",
