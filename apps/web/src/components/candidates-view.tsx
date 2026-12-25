@@ -15,13 +15,13 @@ import { TranslatedPageHeader } from "@/components/translated-page-header";
 import { useLocale } from "@/lib/locale-context";
 import { FileText, History } from "lucide-react";
 
-const CATEGORIES: Array<{ label: string; value?: ElectionCategory }> = [
-  { label: "ALL CONTESTS" },
+const CATEGORIES: Array<{ label: string; value?: ElectionCategory | "ALL" }> = [
   { label: "PRESIDENTIAL", value: "PRESIDENTIAL" },
   { label: "GOVERNORSHIP", value: "GOVERNORSHIP" },
   { label: "SENATORIAL", value: "SENATORIAL" },
   { label: "HOUSE OF REPS", value: "HOUSE_OF_REPS" },
   { label: "STATE ASSEMBLY", value: "STATE_HOUSE_OF_ASSEMBLY" },
+  { label: "ALL CONTESTS", value: "ALL" },
 ];
 
 export function CandidatesView({
@@ -58,12 +58,16 @@ export function CandidatesView({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
-              const selected = activeCategory === cat.value;
-              const href = cat.value
-                ? `/candidates?category=${cat.value}${
-                    includeHistory ? "&history=true" : ""
-                  }`
-                : `/candidates${includeHistory ? "?history=true" : ""}`;
+              const selected =
+                cat.value === "ALL"
+                  ? activeCategory === undefined
+                  : activeCategory === cat.value;
+              const href =
+                cat.value === "PRESIDENTIAL"
+                  ? `/candidates${includeHistory ? "?history=true" : ""}`
+                  : `/candidates?category=${cat.value}${
+                      includeHistory ? "&history=true" : ""
+                    }`;
               return (
                 <Link
                   key={cat.label}
@@ -82,7 +86,7 @@ export function CandidatesView({
 
           <Link
             href={`/candidates?${
-              activeCategory ? `category=${activeCategory}&` : ""
+              activeCategory ? `category=${activeCategory}&` : "category=ALL&"
             }history=${includeHistory ? "false" : "true"}`}
             className="vt-btn-outline gap-2"
           >

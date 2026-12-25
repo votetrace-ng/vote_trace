@@ -18,10 +18,13 @@ export const metadata = buildPageMetadata({
 export default async function CandidatesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: ElectionCategory; history?: string }>;
+  searchParams: Promise<{ category?: ElectionCategory | "ALL"; history?: string }>;
 }) {
   const sp = await searchParams;
-  const activeCategory = sp.category;
+  // Default to PRESIDENTIAL on /candidates so initial HTML stays well under Googlebot's 2 MB limit
+  // and loads fast on Nigerian 2G/3G mobile networks; other races remain 1 click away via filter pills.
+  const activeCategory: ElectionCategory | undefined =
+    sp.category === "ALL" ? undefined : sp.category || "PRESIDENTIAL";
   const includeHistory = sp.history === "true";
 
   const [elections, candidacies] = await Promise.all([

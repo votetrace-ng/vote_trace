@@ -19,6 +19,16 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT_STANDALONE === "true" ? "standalone" : undefined,
   transpilePackages: ["@votetrace/shared"],
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.votetrace.ng" }],
+        destination: "https://votetrace.ng/:path*",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {
