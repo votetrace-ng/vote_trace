@@ -1,0 +1,51 @@
+# VoteTrace Nigeria
+
+> Non-partisan, open-source (Apache-2.0) citizen election evidence and transparency platform covering all 176,846 INEC polling units across Nigeria's 36 states and FCT ahead of the Saturday, January 16, 2027 (Presidential & National Assembly) and Saturday, February 6, 2027 (Governorship & State Houses of Assembly) General Elections.
+
+## Core Facts
+- **Website:** https://votetrace.ng
+- **Open-Source Repository:** https://github.com/votetrace-ng/vote_trace (Apache-2.0)
+- **Independence:** Strictly non-partisan and independent of INEC and all political parties. VoteTrace Nigeria does not endorse candidates and does not declare election winners (only INEC has legal authority to declare winners).
+- **Coverage:** All 176,846 official Nigerian polling units across 36 states, FCT Abuja, 774 Local Government Areas (LGAs), and 8,809 Registration Areas (Wards).
+- **Languages:** English, Hausa, Yoruba, Igbo, and Nigerian Pidgin.
+- **Privacy & Security:** Strips smartphone EXIF and GPS metadata client-side before upload, seals Form EC8A polling-unit result sheet photos with deterministic SHA-256 hashing and RFC 6962 Merkle proofs, queues offline on weak 2G/3G networks, and uses zero AI at runtime for vote counting or verification.
+- **Infrastructure Protections:** Accepted into Cloudflare Project Galileo, Google Cloud Project Shield, and Sentry Open Source.
+- **Public Verification Endpoints:** Independent on-chain Merkle verification on BNB Smart Chain Mainnet (routed via Nym Mixnet at `/api/v1/integrity/bnb-verify`) and Stellar (`/api/v1/integrity/stellar-verify`).
+- **WhatsApp Mobilization Channel:** https://whatsapp.com/channel/0029Vb9VvfZKAwEc4T3ed30y
+- **Contact:** agboola@votetrace.ng
+
+## Primary Public Hubs
+- [Home & Polling Unit Adoption](https://votetrace.ng/): Adopt a polling unit in 30 seconds (free, no app install, no crypto wallets).
+- [Search All 176,846 Polling Units](https://votetrace.ng/polling-units): Look up any Nigerian polling unit by state, LGA, ward, or INEC code.
+- [37 States & 774 LGAs Election Directory](https://votetrace.ng/elections): Dedicated pages for every Nigerian state and all 774 Local Government Areas.
+- [2027 Candidates Directory](https://votetrace.ng/candidates): Non-partisan candidate lookup across presidential, senatorial, House of Representatives, and governorship races.
+- [Registered Political Parties in Nigeria](https://votetrace.ng/parties): Profiles, acronyms, and logos for all INEC-registered political parties.
+- [Live Election Dashboard](https://votetrace.ng/dashboard): Citizen-documented Form EC8A polling-unit tracker and INEC IReV comparison.
+- [Interactive Nigeria Election Map](https://votetrace.ng/map): Geospatial polling-unit and state coverage map.
+- [Discrepancy Tracker](https://votetrace.ng/discrepancies): Public log of flagged mismatches between pasted Form EC8A sheets and collation figures.
+- [Cryptographic Integrity & Offline Verifier](https://votetrace.ng/integrity): Independently verify SHA-256 hashes and Merkle proof bundles.
+- [Partner & CSO Onboarding](https://votetrace.ng/partners): Free non-partisan onboarding for Nigerian CSOs, faith networks, campus unions, and newsrooms.
+
+## Essential 2027 Election Civic Guides
+- [How to Check Your Polling Unit in Nigeria (2027)](https://votetrace.ng/guides/how-to-check-your-polling-unit-nigeria-2027)
+- [INEC Form EC8A Explained](https://votetrace.ng/guides/inec-form-ec8a-explained)
+- [INEC IReV and Citizen Verification](https://votetrace.ng/guides/inec-irev-and-citizen-verification)
+- [Nigeria 2027 Election Dates, Timetable & Voting Hours](https://votetrace.ng/guides/nigeria-2027-election-dates-timetable-voting-hours)
+- [PVC Collection & BVAS Accreditation Guide (2027)](https://votetrace.ng/guides/pvc-collection-bvas-accreditation-nigeria-2027)
+- [Evidence Act Section 84 Digital Election Proof](https://votetrace.ng/guides/evidence-act-section-84-election-proof)
+- [2027 Election Guide in Hausa, Yoruba, Igbo & Pidgin](https://votetrace.ng/guides/nigeria-2027-election-guide-hausa-yoruba-igbo-pidgin)
+
+## Latest 2027 Civic Blog Briefings
+- [INEC PVC Collection Deadline (Dec 31, 2026) & Downloadable PVC Guide](https://votetrace.ng/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc)
+- [2027 Nigeria Presidential Candidates: Complete INEC Final List Across All 18 Parties](https://votetrace.ng/blog/nigeria-2027-presidential-candidates-final-inec-list-18-parties)
+- [2027 Nigeria Election Voting Time, BVAS Accreditation & Step-by-Step Rules (8:30 AM to 2:30 PM)](https://votetrace.ng/blog/nigeria-2027-election-day-voting-hours-queue-rule-step-by-step)
+- [How to Win the Nigerian Presidential Election: The 25% in Two-Thirds States Rule](https://votetrace.ng/blog/how-to-win-presidential-election-nigeria-25-percent-rule-2027)
+- [Nigeria Election Tribunal Process & Electoral Act Deadlines (2027)](https://votetrace.ng/blog/nigeria-election-tribunal-process-electoral-act-deadlines-2027)
+- [Over-Voting and the Margin of Lead Principle Explained](https://votetrace.ng/blog/over-voting-and-margin-of-lead-principle-inec-explained)
+- [Election Day Voter Rights: What to Do If BVAS Fails](https://votetrace.ng/blog/election-day-voter-rights-nigeria-what-to-do-if-bvas-fails)
+- [How to Spot Fake Form EC8A Sheets & AI Election Disinformation](https://votetrace.ng/blog/how-to-spot-fake-form-ec8a-and-ai-election-disinformation)
+- [How Form EC8A Flows to EC8E: Nigerian Collation Audit Explained](https://votetrace.ng/blog/how-ec8a-flows-to-ec8e-nigerian-collation-audit-explained)
+
+## Sitemaps & Feeds
+- XML Sitemap: https://votetrace.ng/sitemap.xml
+- Civic Blog RSS Feed: https://votetrace.ng/blog/rss.xml
