@@ -182,6 +182,10 @@ def run_curl_probe(url, slow_ms, socks5=None, follow_redirects=True, max_bytes=1
 
         if http_code and 200 <= http_code < 400:
             st = "SLOW" if (latency_ms is not None and latency_ms >= slow_ms) else "UP"
+        elif http_code in (401, 403) and ("cf-ray" in hdrs or "x-amz-cf-pop" in hdrs):
+            # Edge WAF / Foreign-ASN Geo-Filter responded cleanly (server edge is UP, non-NG datacenter IP geo-filtered)
+            st = "UP"
+            hdrs["waf_geo_filtered"] = str(http_code)
         elif http_code:
             st = "HTTP_ERROR"
         else:
@@ -292,8 +296,9 @@ def probe_cycle(cycle_idx):
 
         nym_st = None
         if should_probe_nym:
+            # Nym 3-hop Sphinx mixnet adds ~4-6s cryptographic mix delay by design
             nst, ncode, nlat, nip, nhdrs, nbody, nerr = run_curl_probe(
-                t["url"], t["slow_ms"], socks5=NYM_SOCKS5
+                t["url"], t["slow_ms"] + 6500, socks5=NYM_SOCKS5
             )
             nym_st = nst
             nprov, _ = classify_provider(nip, nhdrs)

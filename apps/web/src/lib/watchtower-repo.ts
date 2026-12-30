@@ -483,8 +483,10 @@ export const watchtowerRepo = {
       const rows = probes.filter((p) => p.target_key === cat.key);
       // Use ONLY signed server probes (OVH_DIRECT + NYM_MIXNET) for official uptime/problem totals so crowdsourced pulses cannot spoof an outage
       const serverRows = rows.filter((p) => p.vantage !== "NG_CITIZEN_PULSE");
+      const directRows = rows.filter((p) => p.vantage === "OVH_DIRECT");
       const ngPulses = rows.filter((p) => p.vantage === "NG_CITIZEN_PULSE");
-      const latest = serverRows[0] ?? null;
+      // Prefer direct vantage for raw HTTP latency display (Nym adds 3-hop mix delay)
+      const latest = directRows[0] ?? serverRows[0] ?? null;
 
       let up = 0;
       let slow = 0;
