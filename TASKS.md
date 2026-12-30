@@ -69,6 +69,7 @@
 | 2026-12-28 | Fix /map crash on non-WebGL2 browsers | `5f1c81b` | Added WebGL2 capability detection and try/catch around MapLibre init in nigeria-map-client.tsx with a 37-state interactive Lite Directory fallback for budget Android and non-WebGL2 browsers. | Verified |
 | 2026-12-30 | Branding & Sponsors | `714a54d` | Added official Sentry Sponsored Business Plan SVG logo and link to homepage sponsor section and site-wide footer (714a54d) | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-30 | Partner Portal | `e23bfdf` | Auto-flip is_publicly_listed=true on partner_organizations when an accredited partner accepts their invite link in governanceRepo.acceptPartnerInvitation | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
+| 2026-12-30 | Watchtower & Integrity | `d829ab2` | Shipped VoteTrace Watchtower (/irev-monitor), Migration 0011 (7 tables + RLS), hardened 0-accreditation & registered-voter over-voting engine, SSRF-armored IReV URL/EXIF/swap verifier, dynamic social alert cards, RSS feed, and OVH systemd daemon | tsc --noEmit passed across shared & web; Migration 0011 applied & live baseline verified |
 <!-- TASK_LOG_END -->
 
 ---
