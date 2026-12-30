@@ -441,6 +441,81 @@ export function LandingContent({
 
       {/* 5. UN SDG IMPACT ALIGNMENT */}
       <SdgAlignmentSection />
+
+      {/* 6. INFRASTRUCTURE & RELIABILITY SPONSORS */}
+      <section
+        aria-labelledby="infrastructure-sponsors-heading"
+        className="border-t border-vt-frame bg-vt-slate/40"
+      >
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-12">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="vt-mono-label text-vt-green">
+                Infrastructure &amp; Reliability Sponsors
+              </span>
+              <h2
+                id="infrastructure-sponsors-heading"
+                className="mt-2 font-sans text-2xl font-bold text-vt-white sm:text-3xl"
+              >
+                Backed for Election-Day Uptime Across 176,846 Polling Units
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[1.3px] text-vt-secondary">
+              100% Non-Partisan Civic Infrastructure
+            </span>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <a
+              href="https://sentry.io/?utm_source=votetrace.ng&utm_medium=sponsor_home&utm_campaign=sponsored_business"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between rounded-tile border border-vt-frame bg-white p-6 shadow-sm transition-colors duration-150 hover:border-vt-green"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/sponsors/sentry-logo-black.svg"
+                    alt="Sentry"
+                    width={118}
+                    height={40}
+                    className="h-8 w-auto"
+                  />
+                  <span className="rounded-pill border border-vt-green/30 bg-vt-mint-tint/60 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[1.2px] text-vt-green">
+                    Sponsored Business Plan
+                  </span>
+                </div>
+                <p className="mt-4 font-sans text-sm leading-relaxed text-vt-muted">
+                  Real-time error monitoring, crash diagnostics, and performance tracing keeping VoteTrace fast and reliable for citizens on every mobile network across Nigeria.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-green group-hover:text-vt-hover">
+                Visit sentry.io &rarr;
+              </span>
+            </a>
+
+            <div className="flex flex-col justify-between rounded-tile border border-vt-frame bg-white p-6 shadow-sm">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-sans text-lg font-bold text-vt-white">
+                    Cloudflare Project Galileo
+                  </span>
+                  <span className="rounded-pill border border-vt-frame bg-vt-slate px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[1.2px] text-vt-secondary">
+                    DDoS &amp; Edge Security
+                  </span>
+                </div>
+                <p className="mt-4 font-sans text-sm leading-relaxed text-vt-muted">
+                  Enterprise-grade DDoS mitigation, WAF protection, and global edge caching protecting VoteTrace Nigeria against election-day traffic surges and cyberattacks.
+                </p>
+              </div>
+              <span className="mt-4 font-mono text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
+                Infrastructure support only. Independent of INEC and all political parties.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -145,9 +145,35 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-4 border-t border-vt-frame/60 pt-4 font-mono text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
-          Infrastructure protected under Cloudflare Project Galileo and monitored via Sentry Open Source. Independent of INEC and all political parties.
-        </p>
+        <div className="mt-4 flex flex-col gap-3 border-t border-vt-frame/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://sentry.io/?utm_source=votetrace.ng&utm_medium=sponsor_footer&utm_campaign=sponsored_business"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Application monitoring sponsored by Sentry"
+              className="inline-flex items-center gap-2.5 rounded-ledger border border-vt-frame bg-white px-3 py-1.5 transition-colors hover:border-vt-green"
+            >
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[1.2px] text-vt-secondary">
+                Monitored by
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/sponsors/sentry-logo-black.svg"
+                alt="Sentry"
+                width={82}
+                height={28}
+                className="h-5 w-auto"
+              />
+            </a>
+            <span className="font-mono text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
+              Sponsored Business Plan &middot; Protected by Cloudflare Project Galileo
+            </span>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
+            Independent of INEC and all political parties.
+          </p>
+        </div>
       </div>
     </footer>
   );
