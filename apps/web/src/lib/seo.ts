@@ -7,6 +7,12 @@ export const SITE_URL = (
 export const SITE_NAME = "VoteTrace Nigeria";
 export const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029Vb9VvfZKAwEc4T3ed30y";
+export const GITHUB_REPO_URL = "https://github.com/votetrace-ng/vote_trace";
+export const X_PROFILE_URL =
+  process.env.NEXT_PUBLIC_X_URL?.trim() || "https://x.com/votetraceng";
+export const FACEBOOK_PAGE_URL =
+  process.env.NEXT_PUBLIC_FACEBOOK_URL?.trim() ||
+  "https://www.facebook.com/votetraceng";
 export const DEFAULT_OG_IMAGE = "/og/votetrace-default.jpg?v=4";
 
 export const CORE_SEO_KEYWORDS = [
@@ -126,6 +132,12 @@ export function buildOrganizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/icons/icon-512.png`,
     email: "admin@votetrace.ng",
+    sameAs: [
+      GITHUB_REPO_URL,
+      WHATSAPP_CHANNEL_URL,
+      X_PROFILE_URL,
+      FACEBOOK_PAGE_URL,
+    ],
     description:
       "Independent, non-partisan citizen election result documentation, cryptographic evidence preservation, and official INEC collation reconciliation platform for Nigeria.",
     areaServed: {

@@ -73,6 +73,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/irev-monitor" className="vt-link text-vt-green font-bold">
+                  24/7 IReV Watchtower
+                </Link>
+              </li>
+              <li>
                 <Link href="/integrity" className="vt-link text-vt-green">
                   {t.navIntegrity}
                 </Link>

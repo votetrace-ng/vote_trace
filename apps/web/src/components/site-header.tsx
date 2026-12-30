@@ -24,6 +24,11 @@ type ExploreCivicItem = {
 
 const EXPLORE_CIVIC_ITEMS: ExploreCivicItem[] = [
   {
+    href: "/irev-monitor",
+    label: "24/7 IReV & Server Watchtower",
+    desc: "Live INEC uptime, server switches, EXIF & over-voting alerts",
+  },
+  {
     href: "/elections",
     label: "2027 State Elections",
     desc: "All 36 States + FCT & 774 LGA tracking portals",

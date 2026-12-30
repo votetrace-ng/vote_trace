@@ -16,6 +16,7 @@
 
 ## Primary Public Hubs
 - [Home & Polling Unit Adoption](https://votetrace.ng/): Adopt a polling unit in 30 seconds (free, no app install, no crypto wallets).
+- [24/7 INEC IReV, Server & Over-Voting Watchtower](https://votetrace.ng/irev-monitor): Real-time public monitor tracking INEC IReV uptime, server/DNS/TLS/JS-bundle switches, result-sheet EXIF metadata stripping, SHA-256 silent file swaps, and statutory over-voting anomalies (RSS feed: https://votetrace.ng/irev-monitor/feed.xml).
 - [Search All 176,846 Polling Units](https://votetrace.ng/polling-units): Look up any Nigerian polling unit by state, LGA, ward, or INEC code.
 - [37 States & 774 LGAs Election Directory](https://votetrace.ng/elections): Dedicated pages for every Nigerian state and all 774 Local Government Areas.
 - [2027 Candidates Directory](https://votetrace.ng/candidates): Non-partisan candidate lookup across presidential, senatorial, House of Representatives, and governorship races.

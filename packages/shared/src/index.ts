@@ -436,6 +436,7 @@ export {
   pickPrimaryCategory,
   reconcilePollingUnitRecord,
   reconcileCollationRollup,
+  auditOfficialResultStandalone,
   type CollationLevel,
   type ComparisonLevel,
   type DiscrepancyCategory,
@@ -450,6 +451,10 @@ export {
   type CollationRollupReconciliationInput,
   type RollupCoverageStatus,
   type CollationRollupReconciliationResult,
+  type WatchtowerAnomalyRuleCode,
+  type StandaloneOfficialAnomalyFlag,
+  type StandaloneOfficialAuditInput,
+  type StandaloneOfficialAuditResult,
 } from "./reconciliation-engine";
 
 export {

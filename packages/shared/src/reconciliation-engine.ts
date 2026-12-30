@@ -95,6 +95,35 @@ export interface PollingUnitReconciliationInput {
   partyAcronymById: Record<number, string>;
   citizenSourceBasis: "CORROBORATED_CONSENSUS" | "VERIFIED_DOUBLE_ENTRY";
   hasCompetingCitizenClusters?: boolean;
+  /** Certified polling-unit voter register denominator (catches over-voting even when BVAS accredited_voters is omitted). */
+  registeredVoters?: number | null;
+}
+
+export type WatchtowerAnomalyRuleCode =
+  | "ZERO_ACCREDITATION_VOTES"
+  | "OVER_VOTING_ACCREDITED"
+  | "OVER_VOTING_REGISTERED"
+  | "PARTY_SUM_MISMATCH"
+  | "BALLOT_SUM_MISMATCH";
+
+export interface StandaloneOfficialAnomalyFlag {
+  ruleCode: WatchtowerAnomalyRuleCode;
+  severity: "CRITICAL" | "HIGH";
+  factualSummary: string;
+}
+
+export interface StandaloneOfficialAuditInput {
+  officialTally: ReconciliationTally;
+  registeredVoters?: number | null;
+}
+
+export interface StandaloneOfficialAuditResult {
+  hasAnomaly: boolean;
+  hasOverVoting: boolean;
+  effectiveVotes: number;
+  partyVotesSum: number;
+  flags: StandaloneOfficialAnomalyFlag[];
+  factualSummary: string;
 }
 
 export interface PollingUnitReconciliationResult {
@@ -228,10 +257,29 @@ export function reconcilePollingUnitRecord(
     }
   }
 
-  const officialOverVoting =
-    input.officialTally.totalVotesCast !== null &&
+  let officialPartySum = 0;
+  for (const v of officialMap.values()) {
+    officialPartySum += v;
+  }
+  const effectiveOfficialVotes = Math.max(
+    input.officialTally.totalVotesCast ?? 0,
+    input.officialTally.totalValidVotes ?? 0,
+    officialPartySum
+  );
+
+  const zeroAccreditationVotes =
+    input.officialTally.accreditedVoters === 0 && effectiveOfficialVotes > 0;
+  const exceedsAccredited =
     input.officialTally.accreditedVoters !== null &&
-    input.officialTally.totalVotesCast > input.officialTally.accreditedVoters;
+    input.officialTally.accreditedVoters > 0 &&
+    effectiveOfficialVotes > input.officialTally.accreditedVoters;
+  const exceedsRegistered =
+    input.registeredVoters != null &&
+    input.registeredVoters > 0 &&
+    effectiveOfficialVotes > input.registeredVoters;
+
+  const officialOverVoting =
+    zeroAccreditationVotes || exceedsAccredited || exceedsRegistered;
 
   const categories: DiscrepancyCategory[] = [];
   if (officialOverVoting) categories.push("OFFICIAL_OVER_VOTING");
@@ -253,11 +301,21 @@ export function reconcilePollingUnitRecord(
       `Official INEC Form EC8A figures match ${basisLabel} across all recorded parties and summary totals.`
     );
   } else {
-    if (officialOverVoting) {
+    if (zeroAccreditationVotes) {
       parts.push(
-        `Official INEC record states Total Votes Cast (${input.officialTally.totalVotesCast}) exceeding Accredited Voters (${input.officialTally.accreditedVoters}) by ${formatSignedDelta(
-          (input.officialTally.totalVotesCast ?? 0) -
-            (input.officialTally.accreditedVoters ?? 0)
+        `Official INEC record states 0 Accredited Voters while recording ${effectiveOfficialVotes} effective votes (party vote sum: ${officialPartySum}).`
+      );
+    } else if (exceedsAccredited) {
+      parts.push(
+        `Official INEC record states ${effectiveOfficialVotes} effective votes exceeding Accredited Voters (${input.officialTally.accreditedVoters}) by ${formatSignedDelta(
+          effectiveOfficialVotes - (input.officialTally.accreditedVoters ?? 0)
+        )}.`
+      );
+    }
+    if (exceedsRegistered) {
+      parts.push(
+        `Official INEC record states ${effectiveOfficialVotes} effective votes exceeding Certified Registered Voters (${input.registeredVoters}) by ${formatSignedDelta(
+          effectiveOfficialVotes - (input.registeredVoters ?? 0)
         )}.`
       );
     }
@@ -423,11 +481,22 @@ export function reconcileCollationRollup(
     }
   }
 
+  let parentPartySum = 0;
+  for (const pv of input.parentCollationTally.partyVotes) {
+    parentPartySum += pv.votes;
+  }
+  const effectiveParentVotes = Math.max(
+    input.parentCollationTally.totalVotesCast ?? 0,
+    input.parentCollationTally.totalValidVotes ?? 0,
+    parentPartySum
+  );
+
   const officialOverVoting =
-    input.parentCollationTally.totalVotesCast !== null &&
-    input.parentCollationTally.accreditedVoters !== null &&
-    input.parentCollationTally.totalVotesCast >
-      input.parentCollationTally.accreditedVoters;
+    (input.parentCollationTally.accreditedVoters === 0 &&
+      effectiveParentVotes > 0) ||
+    (input.parentCollationTally.accreditedVoters !== null &&
+      input.parentCollationTally.accreditedVoters > 0 &&
+      effectiveParentVotes > input.parentCollationTally.accreditedVoters);
 
   const missingPuCodes = (input.missingCorroboratedPuCodes ?? []).filter(Boolean);
 
@@ -509,5 +578,100 @@ export function reconcileCollationRollup(
     summaryDifferences,
     missingCorroboratedPuCodes: missingPuCodes,
     factualSummary: parts.join(" "),
+  };
+}
+
+/**
+ * Audits a single official INEC / IReV polling-unit record in standalone mode
+ * (even when zero citizen submissions exist yet at that polling unit).
+ */
+export function auditOfficialResultStandalone(
+  input: StandaloneOfficialAuditInput
+): StandaloneOfficialAuditResult {
+  let partyVotesSum = 0;
+  for (const pv of input.officialTally.partyVotes) {
+    partyVotesSum += pv.votes;
+  }
+
+  const effectiveVotes = Math.max(
+    input.officialTally.totalVotesCast ?? 0,
+    input.officialTally.totalValidVotes ?? 0,
+    partyVotesSum
+  );
+
+  const flags: StandaloneOfficialAnomalyFlag[] = [];
+  const acc = input.officialTally.accreditedVoters;
+  const reg = input.registeredVoters ?? null;
+  const valid = input.officialTally.totalValidVotes;
+  const rej = input.officialTally.rejectedVotes;
+  const cast = input.officialTally.totalVotesCast;
+
+  if (acc === 0 && effectiveVotes > 0) {
+    flags.push({
+      ruleCode: "ZERO_ACCREDITATION_VOTES",
+      severity: "CRITICAL",
+      factualSummary: `Recorded Accredited Voters is 0 while effective votes total ${effectiveVotes} (party vote sum: ${partyVotesSum}).`,
+    });
+  } else if (acc !== null && acc > 0 && effectiveVotes > acc) {
+    flags.push({
+      ruleCode: "OVER_VOTING_ACCREDITED",
+      severity: "CRITICAL",
+      factualSummary: `Effective votes (${effectiveVotes}) exceed Recorded Accredited Voters (${acc}) by ${formatSignedDelta(
+        effectiveVotes - acc
+      )}.`,
+    });
+  }
+
+  if (reg !== null && reg > 0 && effectiveVotes > reg) {
+    flags.push({
+      ruleCode: "OVER_VOTING_REGISTERED",
+      severity: "CRITICAL",
+      factualSummary: `Effective votes (${effectiveVotes}) exceed Certified Registered Voters (${reg}) by ${formatSignedDelta(
+        effectiveVotes - reg
+      )}.`,
+    });
+  }
+
+  if (
+    input.officialTally.partyVotes.length > 0 &&
+    valid !== null &&
+    partyVotesSum !== valid
+  ) {
+    flags.push({
+      ruleCode: "PARTY_SUM_MISMATCH",
+      severity: "HIGH",
+      factualSummary: `Sum of party votes (${partyVotesSum}) differs from Total Valid Votes (${valid}) by ${formatSignedDelta(
+        partyVotesSum - valid
+      )}.`,
+    });
+  }
+
+  if (valid !== null && rej !== null && cast !== null && valid + rej !== cast) {
+    flags.push({
+      ruleCode: "BALLOT_SUM_MISMATCH",
+      severity: "HIGH",
+      factualSummary: `Total Valid Votes (${valid}) plus Rejected Ballots (${rej}) equals ${
+        valid + rej
+      }, differing from Total Votes Cast (${cast}).`,
+    });
+  }
+
+  const hasOverVoting = flags.some(
+    (f) =>
+      f.ruleCode === "ZERO_ACCREDITATION_VOTES" ||
+      f.ruleCode === "OVER_VOTING_ACCREDITED" ||
+      f.ruleCode === "OVER_VOTING_REGISTERED"
+  );
+
+  return {
+    hasAnomaly: flags.length > 0,
+    hasOverVoting,
+    effectiveVotes,
+    partyVotesSum,
+    flags,
+    factualSummary:
+      flags.length === 0
+        ? "No standalone mathematical or over-voting anomaly detected on official record."
+        : flags.map((f) => f.factualSummary).join(" "),
   };
 }

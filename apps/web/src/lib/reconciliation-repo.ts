@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import {
+  auditOfficialResultStandalone,
   computePollingUnitConsensus,
   DB_COLLATION_LEVELS,
   DB_COMPARISON_LEVELS,
@@ -516,7 +517,7 @@ export const reconciliationRepo = {
         electoralRepo.getPoliticalPartiesLive(),
       ]);
 
-    if (!officialRow || !qualified) {
+    if (!officialRow) {
       return {
         checked: false,
         hasDiscrepancy: false,
@@ -525,9 +526,6 @@ export const reconciliationRepo = {
         action: "SKIPPED_NO_QUALIFIED_CITIZEN",
       };
     }
-
-    const partyAcronymById: Record<number, string> = {};
-    for (const p of allParties) partyAcronymById[p.id] = p.acronym;
 
     const officialTally: ReconciliationTally = {
       accreditedVoters: officialRow.accredited_voters ?? null,
@@ -540,12 +538,67 @@ export const reconciliationRepo = {
       })),
     };
 
+    // Standalone Watchtower mathematical & over-voting check (runs even if 0 citizen uploads exist yet)
+    const standalone = auditOfficialResultStandalone({
+      officialTally,
+      registeredVoters: hydratedPu?.registeredVoters ?? null,
+    });
+    if (standalone.hasAnomaly) {
+      for (const flag of standalone.flags) {
+        await admin
+          .from("integrity_anomalies")
+          .upsert(
+            {
+              dedupe_key: `official:${officialResultId}:${flag.ruleCode}`,
+              rule_code: flag.ruleCode,
+              severity: flag.severity,
+              source_module: "MODULE_D_OVER_VOTING",
+              state_id: hydratedPu?.stateId ?? null,
+              local_government_id: hydratedPu?.localGovernmentId ?? null,
+              ward_id: hydratedPu?.wardId ?? null,
+              polling_unit_id: pollingUnitId,
+              election_id: electionId,
+              title: `${flag.ruleCode.replaceAll("_", " ")} (${hydratedPu?.puCode ?? pollingUnitId})`,
+              factual_summary: flag.factualSummary,
+              evidence_payload: {
+                officialResultId,
+                puCode: hydratedPu?.puCode ?? null,
+                registeredVoters: hydratedPu?.registeredVoters ?? null,
+                accreditedVoters: officialTally.accreditedVoters,
+                totalValidVotes: officialTally.totalValidVotes,
+                rejectedVotes: officialTally.rejectedVotes,
+                totalVotesCast: officialTally.totalVotesCast,
+                partyVotesSum: standalone.partyVotesSum,
+                effectiveVotes: standalone.effectiveVotes,
+              },
+              is_public: true,
+            },
+            { onConflict: "dedupe_key" }
+          )
+          .then(() => null, () => null);
+      }
+    }
+
+    if (!qualified) {
+      return {
+        checked: false,
+        hasDiscrepancy: false,
+        discrepancyId: null,
+        discrepancyCode: null,
+        action: "SKIPPED_NO_QUALIFIED_CITIZEN",
+      };
+    }
+
+    const partyAcronymById: Record<number, string> = {};
+    for (const p of allParties) partyAcronymById[p.id] = p.acronym;
+
     const result = reconcilePollingUnitRecord({
       citizenTally: qualified.tally,
       officialTally,
       partyAcronymById,
       citizenSourceBasis: qualified.basis,
       hasCompetingCitizenClusters: qualified.hasCompetingClusters,
+      registeredVoters: hydratedPu?.registeredVoters ?? null,
     });
 
     // Check if an immutable discrepancy report already exists for this exact official_inec_result_id
