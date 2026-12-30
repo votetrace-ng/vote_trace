@@ -1044,7 +1044,7 @@ export const governanceRepo = {
     const { data: inv, error: invErr } = await admin
       .from("partner_invitations")
       .select(
-        "id, organization_id, invited_email, member_role, assigned_state_ids, expires_at, accepted_at, revoked_at, partner_organizations(id, org_type, status, name)"
+        "id, organization_id, invited_email, member_role, assigned_state_ids, expires_at, accepted_at, revoked_at, partner_organizations(id, org_type, status, name, is_publicly_listed)"
       )
       .eq("token_hash", tokenHash)
       .maybeSingle();
@@ -1108,6 +1108,18 @@ export const governanceRepo = {
       })
       .eq("id", inv.id);
 
+    let autoListed = false;
+    if (org.is_publicly_listed !== true) {
+      const { error: listErr } = await admin
+        .from("partner_organizations")
+        .update({ is_publicly_listed: true })
+        .eq("id", inv.organization_id)
+        .eq("status", "ACCREDITED");
+      if (!listErr) {
+        autoListed = true;
+      }
+    }
+
     await appendAuditEvent({
       actorUserId: params.userId,
       actorType: params.userRole,
@@ -1117,6 +1129,7 @@ export const governanceRepo = {
       newState: {
         organizationId: inv.organization_id,
         memberRole: inv.member_role,
+        autoPubliclyListed: autoListed,
       },
     });
 
