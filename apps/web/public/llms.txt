@@ -13,6 +13,7 @@
 - **Public Verification Endpoints:** Independent on-chain Merkle verification on BNB Smart Chain Mainnet (routed via Nym Mixnet at `/api/v1/integrity/bnb-verify`) and Stellar (`/api/v1/integrity/stellar-verify`).
 - **WhatsApp Mobilization Channel:** https://whatsapp.com/channel/0029Vb9VvfZKAwEc4T3ed30y
 - **Official Facebook Page:** https://www.facebook.com/votetrace
+- **Official Facebook Community Group:** https://www.facebook.com/groups/votetrace
 - **Contact:** agboola@votetrace.ng
 
 ## Primary Public Hubs
