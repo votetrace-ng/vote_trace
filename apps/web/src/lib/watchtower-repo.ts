@@ -123,6 +123,28 @@ export interface WatchtowerBroadcastItem {
   createdAt: string;
 }
 
+export interface WatchtowerRecentProbeItem {
+  targetKey: string;
+  vantage: "PRIMARY_CLOUD" | "NYM_MIXNET" | "NG_CITIZEN_PULSE";
+  status: string;
+  httpStatus: number | null;
+  latencyMs: number | null;
+  hostingProvider: string | null;
+  checkedAt: string;
+}
+
+export interface WatchtowerIncidentItem {
+  id: string;
+  incidentCode: string;
+  targetKey: string;
+  incidentType: string;
+  startedAt: string;
+  resolvedAt: string | null;
+  failedProbeCount: number;
+  factualSummary: string;
+  isActive: boolean;
+}
+
 export interface WatchtowerDashboardData {
   generatedAt: string;
   targets: WatchtowerTargetSummary[];
@@ -140,6 +162,8 @@ export interface WatchtowerDashboardData {
     filesMetadataStripped: number;
     silentSwapsDetected: number;
   };
+  recentProbes: WatchtowerRecentProbeItem[];
+  incidents: WatchtowerIncidentItem[];
   infraFingerprints: WatchtowerInfraFingerprintItem[];
   schemaSnapshots: WatchtowerSchemaSnapshotItem[];
   fileObservations: WatchtowerFileObservationItem[];
@@ -411,6 +435,8 @@ export const watchtowerRepo = {
           filesMetadataStripped: 0,
           silentSwapsDetected: 0,
         },
+        recentProbes: [],
+        incidents: [],
         infraFingerprints: [],
         schemaSnapshots: [],
         fileObservations: [],
@@ -463,8 +489,11 @@ export const watchtowerRepo = {
       fetchProbes24h(),
       admin
         .from("irev_incidents")
-        .select("id, is_active")
-        .eq("is_active", true),
+        .select(
+          "id, incident_code, target_key, incident_type, started_at, resolved_at, failed_probe_count, factual_summary, is_active"
+        )
+        .order("started_at", { ascending: false })
+        .limit(25),
       admin
         .from("irev_infra_fingerprints")
         .select("*")
@@ -594,6 +623,26 @@ export const watchtowerRepo = {
     ).length;
     const silentSwapsDetected = fileRows.filter((r) => r.swap_detected).length;
 
+    const incidentRows = incidentsRes.data ?? [];
+    const activeIncidentsCount = incidentRows.filter((i) => i.is_active).length;
+
+    const recentProbes: WatchtowerRecentProbeItem[] = probes
+      .slice(0, 60)
+      .map((p) => ({
+        targetKey: String(p.target_key),
+        vantage:
+          p.vantage === "NYM_MIXNET"
+            ? "NYM_MIXNET"
+            : p.vantage === "NG_CITIZEN_PULSE"
+            ? "NG_CITIZEN_PULSE"
+            : "PRIMARY_CLOUD",
+        status: String(p.status),
+        httpStatus: typeof p.http_status === "number" ? p.http_status : null,
+        latencyMs: typeof p.latency_ms === "number" ? p.latency_ms : null,
+        hostingProvider: p.asn_label ? String(p.asn_label) : null,
+        checkedAt: String(p.checked_at),
+      }));
+
     return {
       generatedAt: nowIso,
       targets,
@@ -604,13 +653,25 @@ export const watchtowerRepo = {
         slowSpells24h,
         httpErrors24h,
         downChecks24h,
-        activeIncidents: (incidentsRes.data ?? []).length,
+        activeIncidents: activeIncidentsCount,
         schemaChanges,
         infraSwitches,
         filesAudited: fileRows.length,
         filesMetadataStripped,
         silentSwapsDetected,
       },
+      recentProbes,
+      incidents: incidentRows.map((i) => ({
+        id: String(i.id),
+        incidentCode: String(i.incident_code),
+        targetKey: String(i.target_key),
+        incidentType: String(i.incident_type),
+        startedAt: String(i.started_at),
+        resolvedAt: i.resolved_at ? String(i.resolved_at) : null,
+        failedProbeCount: Number(i.failed_probe_count ?? 0),
+        factualSummary: String(i.factual_summary),
+        isActive: Boolean(i.is_active),
+      })),
       infraFingerprints: infraRows.map((r) => ({
         id: String(r.id),
         targetKey: String(r.target_key),

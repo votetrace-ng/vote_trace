@@ -69,6 +69,13 @@ export function WatchtowerClient({
     useState<WatchtowerFileObservationItem | null>(null);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [logTab, setLogTab] = useState<"probes" | "incidents" | "files">("probes");
+  const [probeFilter, setProbeFilter] = useState<string>("all");
+
+  const filteredProbes =
+    probeFilter === "all"
+      ? data.recentProbes
+      : data.recentProbes.filter((p) => p.targetKey === probeFilter);
 
   async function handleRefresh() {
     setRefreshing(true);
@@ -633,6 +640,234 @@ export function WatchtowerClient({
             </div>
           ))}
         </div>
+      </section>
+
+      {/* HISTORICAL AUDIT & LIVE TELEMETRY LOG */}
+      <section aria-labelledby="history-log-heading" className="space-y-4">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span className="vt-mono-label text-vt-green">
+              Append-Only Historical Audit Trail
+            </span>
+            <h2
+              id="history-log-heading"
+              className="mt-1 font-sans text-2xl font-bold text-vt-white"
+            >
+              Live Watchtower Probe, Incident &amp; File Logs
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                { id: "probes", label: `Recent Probes (${data.recentProbes.length})` },
+                { id: "incidents", label: `Incidents (${data.incidents.length})` },
+                { id: "files", label: `Audited Files (${data.fileObservations.length})` },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setLogTab(tab.id)}
+                className={`rounded-ledger border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[1.2px] transition-colors ${
+                  logTab === tab.id
+                    ? "border-vt-green bg-vt-green text-white"
+                    : "border-vt-frame bg-white text-vt-secondary hover:border-vt-green hover:text-vt-green"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {logTab === "probes" && (
+          <div className="rounded-tile border border-vt-frame bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-vt-frame/70 px-4 py-3">
+              <span className="font-mono text-[11px] uppercase tracking-[1.2px] text-vt-secondary">
+                Showing latest {filteredProbes.length} timestamped checks (60s cadence)
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { key: "all", label: "All" },
+                  { key: "irev_home", label: "IReV" },
+                  { key: "inec_main", label: "INEC Main" },
+                  { key: "inec_cvr", label: "INEC CVR" },
+                ].map((f) => (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => setProbeFilter(f.key)}
+                    className={`rounded-pill border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      probeFilter === f.key
+                        ? "border-vt-green bg-vt-mint-tint/60 text-vt-green"
+                        : "border-vt-frame bg-vt-slate/40 text-vt-secondary hover:border-vt-green"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="max-h-[420px] overflow-auto">
+              <table className="w-full text-left font-mono text-xs">
+                <thead className="sticky top-0 bg-vt-slate text-[10px] uppercase tracking-[1.2px] text-vt-secondary">
+                  <tr>
+                    <th className="px-4 py-2.5">Time (UTC)</th>
+                    <th className="px-4 py-2.5">Service</th>
+                    <th className="px-4 py-2.5">Vantage</th>
+                    <th className="px-4 py-2.5">Status</th>
+                    <th className="px-4 py-2.5">HTTP</th>
+                    <th className="px-4 py-2.5">Latency</th>
+                    <th className="hidden px-4 py-2.5 md:table-cell">Edge / ASN</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-vt-frame/60">
+                  {filteredProbes.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-6 text-center text-vt-secondary">
+                        No probes logged for this filter yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredProbes.map((p, idx) => (
+                      <tr key={`${p.checkedAt}-${p.targetKey}-${p.vantage}-${idx}`} className="hover:bg-vt-slate/30">
+                        <td className="whitespace-nowrap px-4 py-2.5 text-vt-secondary tabular-nums">
+                          {new Date(p.checkedAt).toISOString().replace("T", " ").slice(0, 19)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5 font-bold text-vt-white">
+                          {p.targetKey === "irev_home"
+                            ? "IReV Portal"
+                            : p.targetKey === "inec_main"
+                            ? "INEC Main"
+                            : p.targetKey === "inec_cvr"
+                            ? "INEC CVR"
+                            : p.targetKey}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5 text-vt-muted">
+                          {p.vantage === "NYM_MIXNET"
+                            ? "Nym Mixnet"
+                            : p.vantage === "NG_CITIZEN_PULSE"
+                            ? "Citizen Pulse"
+                            : "Primary Cloud"}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5">
+                          <span
+                            className={`inline-block rounded-pill border px-2 py-0.5 text-[10px] font-bold uppercase ${statusPillClass(
+                              p.status
+                            )}`}
+                          >
+                            {p.status}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5 text-vt-white tabular-nums">
+                          {p.httpStatus ?? "ERR"}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-2.5 text-vt-white tabular-nums">
+                          {p.latencyMs !== null ? `${p.latencyMs} ms` : "N/A"}
+                        </td>
+                        <td className="hidden max-w-[240px] truncate px-4 py-2.5 text-vt-secondary md:table-cell">
+                          {p.hostingProvider || "Public Edge"}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {logTab === "incidents" && (
+          <div className="space-y-3">
+            {data.incidents.length === 0 ? (
+              <div className="flex items-center gap-3 rounded-tile border border-vt-frame bg-white p-6 shadow-sm">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                <p className="font-sans text-sm text-vt-muted">
+                  Zero confirmed multi-vantage outages recorded. Every future outage or degradation will be preserved permanently here with start time, resolution time, and duration.
+                </p>
+              </div>
+            ) : (
+              data.incidents.map((inc) => (
+                <div
+                  key={inc.id}
+                  className="rounded-tile border border-vt-frame bg-white p-5 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[1.2px] text-vt-white">
+                      {inc.incidentCode} &middot; {inc.targetKey.toUpperCase()}
+                    </span>
+                    <span
+                      className={`rounded-pill border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                        inc.isActive
+                          ? "border-red-500/40 bg-red-50 text-red-800"
+                          : "border-emerald-500/40 bg-emerald-50 text-emerald-800"
+                      }`}
+                    >
+                      {inc.isActive ? "ACTIVE OUTAGE" : "RESOLVED"}
+                    </span>
+                  </div>
+                  <p className="mt-2 font-sans text-sm text-vt-muted">
+                    {inc.factualSummary}
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] text-vt-secondary">
+                    Started: {new Date(inc.startedAt).toUTCString()}
+                    {inc.resolvedAt
+                      ? ` | Resolved: ${new Date(inc.resolvedAt).toUTCString()}`
+                      : " | Ongoing"}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {logTab === "files" && (
+          <div className="space-y-3">
+            {data.fileObservations.length === 0 ? (
+              <div className="rounded-tile border border-vt-frame bg-white p-6 font-sans text-sm text-vt-muted shadow-sm">
+                No public INEC or IReV result-sheet URLs have been submitted for SHA-256 and EXIF auditing yet. Use the verifier form above to lock any public result sheet into the permanent Watchtower log.
+              </div>
+            ) : (
+              data.fileObservations.map((f) => (
+                <div
+                  key={f.id}
+                  className="rounded-tile border border-vt-frame bg-white p-5 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <a
+                      href={f.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="max-w-xl truncate font-mono text-xs font-bold text-vt-green hover:underline"
+                    >
+                      {f.sourceUrl}
+                    </a>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="rounded-pill border border-vt-frame bg-vt-slate px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vt-white">
+                        EXIF: {f.metadataStatus}
+                      </span>
+                      <span
+                        className={`rounded-pill border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                          f.swapDetected
+                            ? "border-red-500/40 bg-red-50 text-red-800"
+                            : "border-emerald-500/40 bg-emerald-50 text-emerald-800"
+                        }`}
+                      >
+                        {f.swapDetected ? `SWAPPED (${f.swapCount}x)` : "INTACT"}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-2 break-all font-mono text-[11px] text-vt-secondary">
+                    SHA-256: <strong className="text-vt-white">{f.latestSha256}</strong> &middot; Last checked{" "}
+                    {new Date(f.lastCheckedAt).toUTCString()}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </section>
 
       {/* MODULE D & B: OVER-VOTING, SCHEMA DIFF & ANOMALY LEDGER */}
