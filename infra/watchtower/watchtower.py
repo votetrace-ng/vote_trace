@@ -70,7 +70,10 @@ def sb_request(method, path, payload=None):
     req.add_header("apikey", SUPABASE_SERVICE_KEY)
     req.add_header("Authorization", f"Bearer {SUPABASE_SERVICE_KEY}")
     req.add_header("Content-Type", "application/json")
-    req.add_header("Prefer", "return=representation")
+    if "on_conflict=" in path:
+        req.add_header("Prefer", "return=representation,resolution=merge-duplicates")
+    else:
+        req.add_header("Prefer", "return=representation")
     with urllib.request.urlopen(req, timeout=20) as resp:
         raw = resp.read().decode("utf-8")
         return json.loads(raw) if raw else None
