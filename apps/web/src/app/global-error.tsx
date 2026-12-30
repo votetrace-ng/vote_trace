@@ -1,7 +1,19 @@
 "use client";
 
 import * as Sentry from "@sentry/nextjs";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+
+const CHUNK_RELOAD_KEY = "vt_chunk_reload_at";
+
+function isStaleChunkError(error: Error & { digest?: string }): boolean {
+  const msg = String(error?.message || "");
+  return (
+    error?.name === "ChunkLoadError" ||
+    /Loading chunk [\w-]+ failed|Loading CSS chunk|Failed to fetch dynamically imported module|Importing a module script failed/i.test(
+      msg
+    )
+  );
+}
 
 export default function GlobalError({
   error,
@@ -10,7 +22,26 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const [reloadingForUpdate, setReloadingForUpdate] = useState(false);
+
   useEffect(() => {
+    const staleChunk = isStaleChunkError(error);
+    if (staleChunk && typeof window !== "undefined") {
+      try {
+        const lastReload = Number(
+          window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || "0"
+        );
+        if (!lastReload || Date.now() - lastReload > 30_000) {
+          window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+          setReloadingForUpdate(true);
+          window.location.reload();
+          return;
+        }
+      } catch {
+        // Fall through to normal error reporting if sessionStorage is blocked
+      }
+    }
+
     Sentry.captureException(error);
     try {
       void fetch("/api/v1/telemetry/client-error", {
@@ -36,27 +67,34 @@ export default function GlobalError({
             VoteTrace Nigeria
           </div>
           <h1 className="text-xl font-bold text-gray-900">
-            Something went wrong
+            {reloadingForUpdate ? "Updating to latest version" : "Something went wrong"}
           </h1>
           <p className="text-sm text-gray-600">
-            An unexpected error interrupted this page. Our engineering team has
-            been notified automatically without storing personal data.
+            {reloadingForUpdate
+              ? "A new update was just deployed. Refreshing this page automatically so everything loads cleanly."
+              : "An unexpected error interrupted this page. Our engineering team has been notified automatically without storing personal data."}
           </p>
-          <div className="flex items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => reset()}
-              className="px-4 py-2 rounded-lg bg-[#0f5132] text-white text-sm font-semibold hover:bg-[#0b3d2e] transition-colors"
-            >
-              Try Again
-            </button>
-            <a
-              href="/"
-              className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 transition-colors"
-            >
-              Return Home
-            </a>
-          </div>
+          {!reloadingForUpdate && (
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() =>
+                  isStaleChunkError(error) && typeof window !== "undefined"
+                    ? window.location.reload()
+                    : reset()
+                }
+                className="px-4 py-2 rounded-lg bg-[#0f5132] text-white text-sm font-semibold hover:bg-[#0b3d2e] transition-colors"
+              >
+                Try Again
+              </button>
+              <a
+                href="/"
+                className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 transition-colors"
+              >
+                Return Home
+              </a>
+            </div>
+          )}
         </div>
       </body>
     </html>
