@@ -67,6 +67,7 @@
 | 2026-12-25 | Log GlobalError crashes to Super Admin Dashboard and email alerts | `bd7b716` | Added POST /api/v1/telemetry/client-error (rate-limited, zero-PII, writes CLIENT_RUNTIME_ERROR to audit_events and sends deduplicated Brevo alert emails to agboola@votetrace.ng) wired into global-error.tsx. | Verified |
 | 2026-12-25 | Restore default OG image and add holiday favicon | `17ba037` | Restored DEFAULT_OG_IMAGE to /og/votetrace-default.jpg?v=4, removed holiday OG image, kept Christmas VoteTraceMark logo, and added auto-reverting festive holiday favicons (ICO/SVG/PNGs). | Verified |
 | 2026-12-28 | Fix /map crash on non-WebGL2 browsers | `5f1c81b` | Added WebGL2 capability detection and try/catch around MapLibre init in nigeria-map-client.tsx with a 37-state interactive Lite Directory fallback for budget Android and non-WebGL2 browsers. | Verified |
+| 2026-12-30 | Branding & Sponsors | `714a54d` | Added official Sentry Sponsored Business Plan SVG logo and link to homepage sponsor section and site-wide footer (714a54d) | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 <!-- TASK_LOG_END -->
 
 ---
