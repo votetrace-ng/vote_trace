@@ -93,6 +93,10 @@
     "opsCommandPage": "apps/web/src/app/ops/page.tsx",
     "opsRepository": "apps/web/src/lib/ops-repo.ts",
     "opsAlertsEngine": "packages/shared/src/ops-alerts.ts",
+    "watchtowerPage": "apps/web/src/app/irev-monitor/page.tsx",
+    "watchtowerRssFeed": "apps/web/src/app/irev-monitor/feed.xml/route.ts",
+    "watchtowerRepository": "apps/web/src/lib/watchtower-repo.ts",
+    "watchtowerDaemon": "infra/watchtower/watchtower.py",
     "pwaManifest": "apps/web/src/app/manifest.ts",
     "reportingLocationSwitcher": "apps/web/src/components/reporting-location-switcher.tsx",
     "submissionRepository": "apps/web/src/lib/submission-repo.ts",
@@ -113,7 +117,11 @@
     "packages/db/migrations/0004_vote_source_transcription.sql",
     "packages/db/migrations/0005_phase4_foundations.sql",
     "packages/db/migrations/0006_phase6_reconciliation.sql",
-    "packages/db/migrations/0007_phase8_merkle_and_security.sql"
+    "packages/db/migrations/0007_phase8_merkle_and_security.sql",
+    "packages/db/migrations/0008_private_location_rpc.sql",
+    "packages/db/migrations/0009_governance_and_partners.sql",
+    "packages/db/migrations/0010_super_admin_suite.sql",
+    "packages/db/migrations/0011_watchtower_irev_and_integrity.sql"
   ],
   "phases": {
     "phase_0": "COMPLETED — Product Discovery, Architecture, DB/API/AI/Security Specs & DESIGN.md",
@@ -168,7 +176,11 @@
     "PATCH /api/v1/admin/documents/[id]/access",
     "GET /api/v1/health",
     "GET /api/v1/ops/health",
-    "POST /api/v1/ops/sweep"
+    "POST /api/v1/ops/sweep",
+    "GET /api/v1/watchtower/summary",
+    "POST /api/v1/watchtower/pulse",
+    "POST /api/v1/watchtower/verify-url",
+    "GET /api/v1/watchtower/card/[code]"
   ],
   "dataShape": {
     "coreEntities22": [
@@ -200,7 +212,18 @@
       "submission_revisions",
       "draft_uploads",
       "legal_holds",
-      "private_security.submission_location"
+      "private_security.submission_location",
+      "partner_organizations",
+      "partner_invitations",
+      "partner_memberships",
+      "support_tickets",
+      "irev_uptime_probes",
+      "irev_incidents",
+      "irev_schema_snapshots",
+      "irev_infra_fingerprints",
+      "irev_file_observations",
+      "integrity_anomalies",
+      "watchtower_broadcasts"
     ]
   },
   "tests": {
