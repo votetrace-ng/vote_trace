@@ -422,8 +422,37 @@ export const watchtowerRepo = {
     const admin = createSupabaseAdminClient();
     const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
+    async function fetchProbes24h() {
+      const all: Array<{
+        target_key: string;
+        vantage: string;
+        status: string;
+        http_status: number | null;
+        latency_ms: number | null;
+        resolved_ip: string | null;
+        asn_label: string | null;
+        tls_sha256: string | null;
+        checked_at: string;
+      }> = [];
+      const pageSize = 1000;
+      for (let offset = 0; offset < 6000; offset += pageSize) {
+        const { data: chunk, error } = await admin
+          .from("irev_uptime_probes")
+          .select(
+            "target_key, vantage, status, http_status, latency_ms, resolved_ip, asn_label, tls_sha256, checked_at"
+          )
+          .gte("checked_at", since24h)
+          .order("checked_at", { ascending: false })
+          .range(offset, offset + pageSize - 1);
+        if (error || !chunk || chunk.length === 0) break;
+        all.push(...chunk);
+        if (chunk.length < pageSize) break;
+      }
+      return all;
+    }
+
     const [
-      probesRes,
+      probes,
       incidentsRes,
       infraRes,
       schemaRes,
@@ -431,14 +460,7 @@ export const watchtowerRepo = {
       anomaliesRes,
       broadcastsRes,
     ] = await Promise.all([
-      admin
-        .from("irev_uptime_probes")
-        .select(
-          "target_key, vantage, status, http_status, latency_ms, resolved_ip, asn_label, tls_sha256, checked_at"
-        )
-        .gte("checked_at", since24h)
-        .order("checked_at", { ascending: false })
-        .limit(4500),
+      fetchProbes24h(),
       admin
         .from("irev_incidents")
         .select("id, is_active")
@@ -472,7 +494,6 @@ export const watchtowerRepo = {
         .limit(15),
     ]);
 
-    const probes = probesRes.data ?? [];
     let totalProbes = 0;
     let timeouts24h = 0;
     let slowSpells24h = 0;
