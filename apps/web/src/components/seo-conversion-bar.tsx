@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, MessageCircle, ShieldCheck, X } from "lucide-react";
-import { WHATSAPP_CHANNEL_URL } from "@/lib/seo";
+import { ArrowRight, Globe, MessageCircle, ShieldCheck, X } from "lucide-react";
+import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL } from "@/lib/seo";
 
 const STORAGE_KEY = "vt_seo_cta_dismissed_v1";
 const ELECTION_DAY_MS = Date.parse("2027-01-16T08:30:00+01:00");
@@ -20,6 +20,7 @@ const TARGET_PREFIXES = [
   "/map",
   "/dashboard",
   "/discrepancies",
+  "/irev-monitor",
 ];
 
 function isSeoLandingRoute(pathname: string | null): boolean {
@@ -114,7 +115,17 @@ export function SeoConversionBar() {
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-feature border border-vt-green bg-emerald-50 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.8px] text-vt-green transition hover:bg-emerald-100 sm:flex-none"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            WhatsApp Channel
+            WhatsApp
+          </a>
+
+          <a
+            href={FACEBOOK_PAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-feature border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.8px] text-vt-white transition hover:border-vt-green hover:text-vt-green"
+          >
+            <Globe className="h-3.5 w-3.5 text-vt-green" aria-hidden="true" />
+            Facebook
           </a>
 
           <button
