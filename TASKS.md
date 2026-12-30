@@ -71,6 +71,7 @@
 | 2026-12-30 | Partner Portal | `e23bfdf` | Auto-flip is_publicly_listed=true on partner_organizations when an accredited partner accepts their invite link in governanceRepo.acceptPartnerInvitation | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-30 | Watchtower & Integrity | `d829ab2` | Shipped VoteTrace Watchtower (/irev-monitor), Migration 0011 (7 tables + RLS), hardened 0-accreditation & registered-voter over-voting engine, SSRF-armored IReV URL/EXIF/swap verifier, dynamic social alert cards, RSS feed, and OVH systemd daemon | tsc --noEmit passed across shared & web; Migration 0011 applied & live baseline verified |
 | 2026-12-30 | Watchtower Security Audit | `ca1d1cf` | Redacted origin VPS IP from repo comments, enforced LF on Linux scripts, fixed same-file cp & placeholder .env crash-loop in installer, isolated crowdsourced pulses from official 24h uptime stats, fixed curl header/body SHA-256 split, added HTML escaping & error sanitization, and completed 30m silent-swap + CT-log cycles | py_compile + tsc --noEmit passed; zero origin IP leaks in git grep |
+| 2026-12-30 | Social Lockdown | `a1fdb80` | Wired live official Facebook Page (https://www.facebook.com/votetrace) into seo.ts Organization.sameAs, site-footer.tsx, watchtower-client.tsx, and llms.txt | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 <!-- TASK_LOG_END -->
 
 ---
