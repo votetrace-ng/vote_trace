@@ -72,6 +72,7 @@ def sb_request(method, path, payload=None):
     url = f"{SUPABASE_URL}/rest/v1/{path}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("User-Agent", USER_AGENT)
     req.add_header("apikey", SUPABASE_SERVICE_KEY)
     req.add_header("Authorization", f"Bearer {SUPABASE_SERVICE_KEY}")
     req.add_header("Content-Type", "application/json")
@@ -229,11 +230,12 @@ def send_brevo_alert(dedupe_topic, subject, headline, summary, whatsapp_copy, br
     }).encode("utf-8")
     try:
         req = urllib.request.Request("https://api.brevo.com/v3/smtp/email", data=body, method="POST")
+        req.add_header("User-Agent", USER_AGENT)
         req.add_header("api-key", BREVO_API_KEY)
         req.add_header("Content-Type", "application/json")
         urllib.request.urlopen(req, timeout=15).read()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[watchtower] brevo error: {exc}", flush=True)
 
 
 def publish_facebook_page_post(message_text):
@@ -250,6 +252,7 @@ def publish_facebook_page_post(message_text):
             data=form,
             method="POST",
         )
+        req.add_header("User-Agent", USER_AGENT)
         with urllib.request.urlopen(req, timeout=15) as r:
             j = json.loads(r.read().decode("utf-8"))
             return j.get("id")
@@ -279,8 +282,8 @@ def probe_cycle(cycle_idx):
                 "response_headers": hdrs,
                 "error_message": err,
             })
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[watchtower] direct probe insert error ({t['key']}): {exc}", flush=True)
 
         direct_failed = st in ("HTTP_ERROR", "TIMEOUT", "DOWN")
         should_probe_nym = Boolean_nym = bool(NYM_SOCKS5) and (
@@ -309,8 +312,8 @@ def probe_cycle(cycle_idx):
                     "response_headers": nhdrs,
                     "error_message": nerr,
                 })
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[watchtower] nym probe insert error ({t['key']}): {exc}", flush=True)
 
         # Confirmed global failure requires primary failure AND (Nym also failed, or Nym not configured)
         nym_also_failed = (nym_st in ("HTTP_ERROR", "TIMEOUT", "DOWN")) if Boolean_nym else True
