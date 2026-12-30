@@ -12,7 +12,7 @@ export const X_PROFILE_URL =
   process.env.NEXT_PUBLIC_X_URL?.trim() || "https://x.com/votetraceng";
 export const FACEBOOK_PAGE_URL =
   process.env.NEXT_PUBLIC_FACEBOOK_URL?.trim() ||
-  "https://www.facebook.com/votetraceng";
+  "https://www.facebook.com/votetrace";
 export const DEFAULT_OG_IMAGE = "/og/votetrace-default.jpg?v=4";
 
 export const CORE_SEO_KEYWORDS = [
