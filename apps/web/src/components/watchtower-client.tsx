@@ -392,7 +392,7 @@ export function WatchtowerClient({
 
                 {t.vantageSplitWarning && (
                   <div className="mt-3 rounded-ledger border border-amber-500/40 bg-amber-50 px-3 py-2 font-mono text-[11px] text-amber-900">
-                    Split-View Warning: Direct OVH and Nym Mixnet exit saw different reachability.
+                    Split-View Warning: Primary cloud vantage and Nym Mixnet exit saw different reachability.
                   </div>
                 )}
               </div>

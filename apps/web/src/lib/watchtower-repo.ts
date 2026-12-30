@@ -481,9 +481,10 @@ export const watchtowerRepo = {
 
     const targets: WatchtowerTargetSummary[] = TARGET_CATALOG.map((cat) => {
       const rows = probes.filter((p) => p.target_key === cat.key);
+      // Use ONLY signed server probes (OVH_DIRECT + NYM_MIXNET) for official uptime/problem totals so crowdsourced pulses cannot spoof an outage
       const serverRows = rows.filter((p) => p.vantage !== "NG_CITIZEN_PULSE");
       const ngPulses = rows.filter((p) => p.vantage === "NG_CITIZEN_PULSE");
-      const latest = serverRows[0] ?? rows[0] ?? null;
+      const latest = serverRows[0] ?? null;
 
       let up = 0;
       let slow = 0;
@@ -493,7 +494,7 @@ export const watchtowerRepo = {
       let latSum = 0;
       let latCnt = 0;
 
-      for (const r of rows) {
+      for (const r of serverRows) {
         totalProbes += 1;
         if (r.status === "UP") up += 1;
         else if (r.status === "SLOW") {
@@ -522,7 +523,7 @@ export const watchtowerRepo = {
         (latestDirect!.status === "UP" || latestDirect!.status === "SLOW") !==
           (latestNym!.status === "UP" || latestNym!.status === "SLOW");
 
-      const checks = rows.length;
+      const checks = serverRows.length;
       const reachable = up + slow;
       const uptimePct =
         checks > 0 ? Math.round((reachable / checks) * 1000) / 10 : null;
@@ -789,6 +790,14 @@ export const watchtowerRepo = {
       );
     }
 
+    const contentType = res.headers.get("content-type");
+    const ctLower = (contentType || "").toLowerCase();
+    if (ctLower.includes("text/html")) {
+      throw new Error(
+        "That URL returned an HTML webpage rather than a PDF or image result sheet. Paste the direct PDF or image file URL."
+      );
+    }
+
     // Stream with hard 15 MB cap against zip/memory bombs
     const MAX_BYTES = 15 * 1024 * 1024;
     const reader = res.body?.getReader();
@@ -808,7 +817,6 @@ export const watchtowerRepo = {
 
     const buf = Buffer.concat(chunks);
     const sha256 = crypto.createHash("sha256").update(buf).digest("hex");
-    const contentType = res.headers.get("content-type");
     const meta = inspectDocumentMetadata(buf, contentType);
     const nowIso = new Date().toISOString();
 

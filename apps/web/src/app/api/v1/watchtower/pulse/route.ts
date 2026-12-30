@@ -68,11 +68,11 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     );
   } catch (err) {
+    console.error("[watchtower/pulse]", err);
     return NextResponse.json(
       {
         ok: false,
-        error:
-          err instanceof Error ? err.message : "Unable to record network pulse.",
+        error: "Unable to record network pulse right now.",
       },
       { status: 500 }
     );

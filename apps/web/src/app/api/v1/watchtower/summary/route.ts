@@ -16,13 +16,11 @@ export async function GET() {
       }
     );
   } catch (err) {
+    console.error("[watchtower/summary]", err);
     return NextResponse.json(
       {
         ok: false,
-        error:
-          err instanceof Error
-            ? err.message
-            : "Unable to load Watchtower telemetry.",
+        error: "Unable to load Watchtower telemetry.",
       },
       { status: 500 }
     );

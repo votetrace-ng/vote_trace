@@ -46,15 +46,28 @@ export async function POST(req: NextRequest) {
     const result = await watchtowerRepo.verifyAndTrackPublicInecFile(rawUrl);
     return NextResponse.json({ ok: true, ...result }, { status: 200 });
   } catch (err) {
+    const msg = err instanceof Error ? err.message : "";
+    const isSafeUserError =
+      msg.includes("inecelectionresults.ng") ||
+      msg.includes("https://") ||
+      msg.includes("Non-standard ports") ||
+      msg.includes("public DNS") ||
+      msg.includes("non-public IP") ||
+      msg.includes("Redirect") ||
+      msg.includes("Public INEC endpoint returned HTTP") ||
+      msg.includes("HTML webpage") ||
+      msg.includes("15 MB");
+    if (!isSafeUserError) {
+      console.error("[watchtower/verify-url]", err);
+    }
     return NextResponse.json(
       {
         ok: false,
-        error:
-          err instanceof Error
-            ? err.message
-            : "Unable to verify public INEC file URL.",
+        error: isSafeUserError
+          ? msg
+          : "Unable to verify public INEC file URL right now.",
       },
-      { status: 400 }
+      { status: isSafeUserError ? 400 : 500 }
     );
   }
 }
