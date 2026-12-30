@@ -74,6 +74,7 @@
 | 2026-12-30 | Social Lockdown | `a1fdb80` | Wired live official Facebook Page (https://www.facebook.com/votetrace) into seo.ts Organization.sameAs, site-footer.tsx, watchtower-client.tsx, and llms.txt | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-30 | Social Links | `4c28aec` | Added official Facebook Page link (facebook.com/votetrace) and 24/7 Watchtower link to Contact page and sticky SEO Conversion Bar | tsc --noEmit passed; pushed to origin/main |
 | 2026-12-30 | Watchtower Cards | `ce3f529` | Added 900x900 dotted fingerprint watermark PNG, outer civic ledger frame, and official VoteTrace logo to dynamic Watchtower alert cards (/api/v1/watchtower/card/[code]) | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
+| 2026-12-30 | Resilience | `9a01f77` | Added loop-guarded automatic window.location.reload() recovery for Next.js ChunkLoadError in global-error.tsx after fresh Dokploy deployments | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 <!-- TASK_LOG_END -->
 
 ---
