@@ -1,4 +1,4 @@
-import { BLOG_POSTS } from "@/data/blog-posts";
+import { getSortedBlogPosts } from "@/data/blog-posts";
 import { CIVIC_GUIDES } from "@/data/civic-guides";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -14,11 +14,12 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const blogItems = BLOG_POSTS.map((post) => ({
+  const blogItems = getSortedBlogPosts().map((post) => ({
     title: post.title,
     link: `${SITE_URL}/blog/${post.slug}`,
     description: post.description,
     category: post.category,
+    sortTs: Date.parse(post.updatedAt || post.publishedAt) || 0,
     pubDate: new Date(post.updatedAt || post.publishedAt).toUTCString(),
   }));
 
@@ -27,10 +28,12 @@ export async function GET() {
     link: `${SITE_URL}/guides/${guide.slug}`,
     description: guide.description,
     category: guide.category,
+    sortTs: Date.parse(guide.updatedAt || guide.publishedAt) || 0,
     pubDate: new Date(guide.updatedAt || guide.publishedAt).toUTCString(),
   }));
 
   const itemsXml = [...blogItems, ...guideItems]
+    .sort((a, b) => b.sortTs - a.sortTs)
     .map(
       (item) => `    <item>
       <title>${escapeXml(item.title)}</title>

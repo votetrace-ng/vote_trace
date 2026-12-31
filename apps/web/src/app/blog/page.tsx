@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, MapPin, MessageCircle, Rss, ShieldCheck } from "lucide-react";
-import { BLOG_POSTS } from "@/data/blog-posts";
+import { getSortedBlogPosts } from "@/data/blog-posts";
 import { CIVIC_GUIDES } from "@/data/civic-guides";
 import { BlogIndexClient } from "@/components/blog-index-client";
 import { JsonLd } from "@/components/json-ld";
@@ -28,6 +28,7 @@ export const metadata = buildPageMetadata({
 });
 
 export default function CivicBlogIndexPage() {
+  const sortedPosts = getSortedBlogPosts();
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -41,7 +42,7 @@ export default function CivicBlogIndexPage() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    hasPart: BLOG_POSTS.map((post) => ({
+    hasPart: sortedPosts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       url: `${SITE_URL}/blog/${post.slug}`,
@@ -119,7 +120,7 @@ export default function CivicBlogIndexPage() {
         </div>
       </header>
 
-      <BlogIndexClient posts={BLOG_POSTS} />
+      <BlogIndexClient posts={sortedPosts} />
 
       <section className="mt-12 rounded-feature border border-vt-frame bg-vt-mint-tint/40 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

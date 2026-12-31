@@ -79,6 +79,7 @@
 | 2026-12-31 | SEO Cron Expansion | `17d8970` | Updated PVC guide with INEC's breaking Jan 7, 2027 extension (Downloadable PVC until Jan 15), published Jan 16 Movement/Phone/850-Voter BVAS guide, updated llms.txt, and pinged IndexNow | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-31 | Social Lockdown | `4c1a1b9` | Wired live official X account (https://x.com/votetrace, @votetrace) into seo.ts twitter metadata & Organization.sameAs, site-footer.tsx, watchtower-client.tsx, contact/page.tsx, and llms.txt | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-31 | Homepage Partner Logo Showcase & NEW Foundation Onboarding | `073d5d9` | Added migration 0012_partner_logos.sql, PATCH /api/v1/partner/organization/logo, homepage Accredited Civic Partners logo showcase, /partners logo editor, and onboarded NEW Foundation (Ebonyi) with 2-page PDF guide. | Verified |
+| 2026-12-31 | Sort Blog Index & RSS Feed by Latest | `f7b533c` | Added getSortedBlogPosts() so /blog and /blog/rss.xml always display the most recently updated and published articles first. | Verified |
 <!-- TASK_LOG_END -->
 
 ---

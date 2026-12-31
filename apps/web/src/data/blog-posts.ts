@@ -1155,6 +1155,20 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
+export function getSortedBlogPosts(): BlogPost[] {
+  return BLOG_POSTS.map((post, index) => ({ post, index }))
+    .sort((a, b) => {
+      const aDate = a.post.updatedAt || a.post.publishedAt;
+      const bDate = b.post.updatedAt || b.post.publishedAt;
+      const byUpdated = bDate.localeCompare(aDate);
+      if (byUpdated !== 0) return byUpdated;
+      const byPublished = b.post.publishedAt.localeCompare(a.post.publishedAt);
+      if (byPublished !== 0) return byPublished;
+      return b.index - a.index;
+    })
+    .map(({ post }) => post);
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
