@@ -756,50 +756,53 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc",
-    title: "INEC PVC Collection Deadline (Dec 31, 2026) & Downloadable PVC Guide for Jan 16, 2027",
-    shortTitle: "PVC Collection Deadline & Downloadable Slip",
+    title: "INEC PVC Collection Extended to Jan 7, 2027",
+    shortTitle: "PVC Extended to Jan 7 & Downloadable PVC",
     description:
-      "Complete guide to collecting your Permanent Voter Card (PVC) at INEC LGA offices before the December 31, 2026 deadline, using the official Downloadable PVC option on cvr.inecnigeria.org, and confirming your polling unit before January 16, 2027.",
+      "INEC extended physical PVC collection from Dec 31 to January 7, 2027 at LGA offices, with Downloadable PVCs open until Jan 15 on cvr.inecnigeria.org.",
     category: "Polling Unit Operations",
     author: "VoteTrace Civic Research Desk",
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     readMinutes: 6,
     keywords: [
+      "INEC PVC collection extended January 7 2027",
       "INEC PVC collection deadline December 31 2026",
       "how to collect PVC Nigeria 2027",
-      "INEC downloadable PVC cvr.inecnigeria.org",
+      "INEC downloadable PVC January 15 2027 cvr.inecnigeria.org",
       "can I vote without PVC Nigeria 2027",
       "INEC LGA office PVC collection",
       "check voter status VIN Nigeria 2027",
       "katin zabe PVC 2027 Najeriya",
     ],
     keyTakeaways: [
-      "Physical PVC collection at INEC Local Government Area (LGA) and FCT Area Council offices runs through December 31, 2026 ahead of the January 16, 2027 elections.",
-      "Voters who applied for transfers or updates and faced card printing delays can verify and access official Downloadable PVC guidance through INEC's portal (cvr.inecnigeria.org).",
+      "BREAKING UPDATE (Dec 31, 2026): INEC extended nationwide physical PVC collection from December 31, 2026 to Thursday, January 7, 2027 at all 774 LGA offices and FCT Area Council offices (excluding public holidays).",
+      "Downloadable PVCs on cvr.inecnigeria.org remain available until January 15, 2027 for voters who applied for transfers or lost/damaged card replacements (brand-new registrants must collect physical cards by January 7).",
       "Proxy collection is strictly prohibited: you must collect your own PVC in person with your temporary voter slip or valid identification.",
-      "Once your PVC is in hand, locate and adopt your exact polling unit on VoteTrace Nigeria so your community has verified Form EC8A documentation on Election Day.",
+      "Once your PVC is in hand, locate and adopt your exact polling unit on VoteTrace Nigeria so at least 5 citizens protect Form EC8A at your unit on January 16.",
     ],
     sections: [
       {
         id: "pvc-collection-timeline",
-        heading: "1. Official INEC PVC Collection Schedule Ahead of January 16, 2027",
+        heading: "1. Official INEC PVC Collection Extension: New January 7, 2027 Deadline",
         paragraphs: [
-          "Following ward-level distribution from December 7 to December 13, 2026, INEC moved nationwide PVC collection back to all 774 Local Government Area (LGA) offices and FCT Area Council offices through December 31, 2026.",
-          "Do not wait until the final afternoon. Visit the INEC LGA office where you registered or transferred your voter record, bring your registration slip (or VIN/date of birth details), and collect your physical card in person.",
+          "Ahead of Nigeria's January 16, 2027 General Elections, INEC officially extended physical Permanent Voter Card (PVC) collection from December 31, 2026 to Thursday, January 7, 2027 across all 774 Local Government Area (LGA) offices and FCT Area Council offices (excluding public holidays).",
+          "Cards available for pickup include newly registered voters, voters who completed transfers, applicants for lost or damaged card replacements, and uncollected cards from earlier registration exercises. Visit your INEC LGA office in person with your registration slip or VIN.",
         ],
         bullets: [
+          "Extended Physical PVC Collection Deadline: Thursday, January 7, 2027 (LGA & FCT Area Council offices).",
+          "Downloadable PVC Portal Deadline (Transfers & Replacements): Friday, January 15, 2027 on cvr.inecnigeria.org.",
           "Presidential & National Assembly Election: Saturday, January 16, 2027.",
           "Governorship & State Houses of Assembly Election: Saturday, February 6, 2027.",
-          "Proxy collection is not allowed: no family member or agent can collect your PVC on your behalf.",
+          "Proxy collection is strictly forbidden: no family member or agent can collect your PVC on your behalf.",
         ],
       },
       {
         id: "downloadable-pvc-option",
-        heading: "2. What If Your Transferred or Updated Physical PVC Is Delayed?",
+        heading: "2. Who Qualifies for INEC's Downloadable PVC Until January 15, 2027?",
         paragraphs: [
-          "To prevent eligible citizens who completed voter transfers or record updates from being disenfranchised by physical card printing backlogs, INEC introduced official Downloadable PVC guidance via its Continuous Voter Registration portal (cvr.inecnigeria.org).",
-          "Always verify your Voter Identification Number (VIN), State, LGA, Registration Area (Ward), and Polling Unit code directly on INEC's official portal before Election Day, and never share personal credentials on unofficial third-party links.",
+          "Eligible voters who transferred their registration or applied for replacement of a lost or damaged PVC and have not yet received a physical copy can print a Downloadable PVC from INEC's official portal (cvr.inecnigeria.org) through January 15, 2027, the eve of the Presidential election.",
+          "Note that INEC clarified this downloadable option does not apply to brand-new registrants, who must pick up their physical cards in person by January 7, 2027. Never enter personal details on unofficial third-party websites.",
         ],
       },
       {
@@ -807,31 +810,31 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "3. Next Step After Collecting Your PVC: Adopt Your Polling Unit",
         paragraphs: [
           "Your PVC lists your exact Polling Unit code (for example, 24/08/05/012). You can search that exact polling unit across all 176,846 Nigerian polling units on VoteTrace Nigeria in English, Hausa, Yoruba, Igbo, or Pidgin.",
-          "By adopting your polling unit before January 16, you help ensure that when votes are counted publicly and pasted on Form EC8A, an independent, tamper-proof SHA-256 record is preserved for all citizens to verify.",
+          "By adopting your polling unit before January 16, you help put at least 5 independent citizens at every unit so publicly pasted Form EC8A sheets are photographed, sealed with SHA-256 cryptography, and verified against INEC IReV.",
         ],
       },
     ],
     faqs: [
       {
-        question: "When is the final deadline for INEC PVC collection before the 2027 elections?",
+        question: "Did INEC extend the December 31, 2026 PVC collection deadline?",
         answer:
-          "INEC's LGA-level PVC collection schedule runs through December 31, 2026 ahead of the January 16, 2027 Presidential and National Assembly elections.",
+          "Yes. INEC extended nationwide physical PVC collection from December 31, 2026 to Thursday, January 7, 2027 at INEC LGA offices and FCT Area Council offices (excluding public holidays).",
+      },
+      {
+        question: "Who can use INEC's Downloadable PVC option until January 15, 2027?",
+        answer:
+          "Voters who applied for a voter transfer or replacement of a lost or damaged PVC can print a Downloadable PVC on cvr.inecnigeria.org until January 15, 2027. Brand-new registrants must collect their physical card by January 7, 2027.",
       },
       {
         question: "Can someone else collect my PVC for me at the INEC office?",
         answer:
           "No. INEC strictly prohibits proxy PVC collection. Every registered voter must appear in person to collect their card.",
       },
-      {
-        question: "How do I check my polling unit before January 16, 2027?",
-        answer:
-          "Check your voter status on cvr.inecnigeria.org using your name, state, and date of birth, then look up and adopt your exact polling unit on votetrace.ng/polling-units.",
-      },
     ],
     relatedLinks: [
       { label: "Search All 176,846 Polling Units", href: "/polling-units" },
-      { label: "Browse All 37 States & 774 LGAs", href: "/elections" },
-      { label: "Read 2027 Election Voting Rules", href: "/blog/nigeria-2027-election-day-voting-hours-queue-rule-step-by-step" },
+      { label: "24/7 Live INEC & IReV Watchtower", href: "/irev-monitor" },
+      { label: "Jan 16 Movement, Phone & BVAS Rules", href: "/blog/nigeria-2027-election-day-movement-restriction-bvas-850-rules" },
     ],
   },
   {
@@ -1029,7 +1032,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Visit INEC's official Continuous Voter Registration portal at cvr.inecnigeria.org or voters.inecnigeria.org.",
           "Choose verification by Name and Date of Birth, or enter the last digits of your 19-character Voter Identification Number (VIN).",
           "Confirm your registered State, Local Government Area (LGA), Registration Area (Ward), and exact Polling Unit name and code.",
-          "If your PVC is awaiting pickup, visit your INEC LGA office in person before the December 31, 2026 collection deadline.",
+          "If your PVC is awaiting pickup, visit your INEC LGA office in person before the extended January 7, 2027 collection deadline.",
         ],
       },
       {
@@ -1072,8 +1075,82 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedLinks: [
       { label: "Search All 176,846 Polling Stations", href: "/polling-units" },
-      { label: "PVC Collection Deadline (Dec 31, 2026)", href: "/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc" },
+      { label: "PVC Collection Extended to Jan 7, 2027", href: "/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc" },
       { label: "Jan 16 & Feb 6, 2027 Election Timetable", href: "/guides/nigeria-2027-election-dates-timetable-voting-hours" },
+    ],
+  },
+  {
+    slug: "nigeria-2027-election-day-movement-restriction-bvas-850-rules",
+    title: "Jan 16, 2027 Election: Movement, Phone & BVAS",
+    shortTitle: "Jan 16 Movement, Phone & BVAS Rules",
+    description:
+      "Verified INEC rules for January 16, 2027: Election-Day movement restrictions, phone ban in voting cubicles, 850-voter BVAS cap, and IReV monitoring.",
+    category: "Polling Unit Operations",
+    author: "VoteTrace Civic Research Desk",
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    readMinutes: 5,
+    keywords: [
+      "Nigeria January 16 2027 election movement restriction",
+      "are phones allowed at polling unit Nigeria 2027",
+      "INEC 850 voters per BVAS device 2027",
+      "Nigeria 2027 election day rules dos and donts",
+      "INEC November 28 2026 mock accreditation results",
+      "INEC IReV live status monitor 2027",
+    ],
+    keyTakeaways: [
+      "Nationwide vehicular movement restrictions apply on Saturday, January 16, 2027 and Saturday, February 6, 2027, with exemptions for essential workers, accredited observers, and journalists.",
+      "Mobile phones and cameras are strictly banned inside the private voting cubicle, but citizens may lawfully photograph the publicly pasted Form EC8A sheet after counting concludes.",
+      "Following the November 28, 2026 mock accreditation across 17,676 polling units, INEC reduced the maximum voter load per BVAS device from 1,250 to 850 registered voters to speed up queues.",
+      "Track live 24/7 INEC and IReV portal uptime, server changes, and result-sheet SHA-256 verification on VoteTrace Watchtower (votetrace.ng/irev-monitor).",
+    ],
+    sections: [
+      {
+        id: "movement-restrictions",
+        heading: "1. Election-Day Movement Restrictions & Official Exemptions",
+        paragraphs: [
+          "On Saturday, January 16, 2027 (Presidential and National Assembly elections) and Saturday, February 6, 2027 (Governorship and State Houses of Assembly elections), Nigerian security agencies enforce nationwide restrictions on vehicular movement from early morning until voting concludes.",
+          "Plan to walk to your assigned polling unit early (between 8:00 AM and 10:00 AM). Exemptions apply strictly to essential service personnel, accredited domestic and international election observers, journalists carrying official accreditation tags, and INEC staff on election duty.",
+        ],
+      },
+      {
+        id: "phone-and-camera-rules",
+        heading: "2. Phone & Camera Rules: Voting Cubicle vs. Pasted Form EC8A",
+        paragraphs: [
+          "Under INEC Election-Day guidelines and the Electoral Act, taking a mobile phone, camera, or recording device inside the private voting cubicle to photograph your marked ballot paper is strictly prohibited and constitutes an electoral offence.",
+          "You may bring your phone to the polling unit premises, keep it pocketed while voting, and remain peacefully at a safe public distance to observe open ballot counting. Once counting ends and the Presiding Officer signs and pastes Form EC8A on the wall, photographing that public sheet is lawful.",
+        ],
+      },
+      {
+        id: "bvas-850-cap-and-irev",
+        heading: "3. New 850-Voter BVAS Cap & 24/7 Public IReV Monitoring",
+        paragraphs: [
+          "Following INEC's nationwide mock accreditation and result-transmission test on November 28, 2026 across 17,676 polling units, INEC lowered the maximum voter threshold per BVAS device from 1,250 to 850 registered voters to reduce accreditation bottlenecks on Election Day.",
+          "Because physical Form EC8A sheets remain the primary legal record from polling unit through Ward (EC8B) and LGA (EC8C) collation, VoteTrace Nigeria pairs 24/7 passive IReV and server monitoring (/irev-monitor) with citizen-corroborated Form EC8A uploads across all 176,846 polling units.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I drive my car on Election Day, January 16, 2027?",
+        answer:
+          "No, unless you are an accredited election observer, journalist, INEC official, or essential worker with valid clearance. Nationwide vehicular movement restrictions apply during voting hours.",
+      },
+      {
+        question: "Can I carry my phone to my polling unit on January 16, 2027?",
+        answer:
+          "You may carry your phone to the polling unit premises, but phones and cameras are strictly prohibited inside the private voting cubicle while marking your ballot. After counting ends, you may lawfully photograph the publicly pasted Form EC8A sheet.",
+      },
+      {
+        question: "What changed with BVAS devices for the 2027 elections?",
+        answer:
+          "After the November 28, 2026 mock exercise, INEC reduced the maximum load per BVAS machine from 1,250 to 850 registered voters to speed up fingerprint and facial accreditation.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Live 24/7 INEC & IReV Watchtower", href: "/irev-monitor" },
+      { label: "PVC Extended to Jan 7, 2027 Guide", href: "/blog/inec-pvc-collection-deadline-dec-31-2026-downloadable-pvc" },
+      { label: "Adopt Your Polling Unit Free (30s)", href: "/onboarding" },
     ],
   },
 ];
