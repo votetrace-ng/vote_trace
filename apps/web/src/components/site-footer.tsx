@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Globe, MessageCircle } from "lucide-react";
+import { FacebookIcon, WhatsAppIcon, XIcon } from "@/components/social-icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { VoteTraceLogo } from "@/components/votetrace-logo";
 import { useLocale } from "@/lib/locale-context";
@@ -122,27 +122,27 @@ export function SiteFooter() {
                   href={WHATSAPP_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-ledger border border-vt-green/50 bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-green hover:border-vt-green hover:bg-vt-mint-tint/40"
+                  className="inline-flex items-center gap-2 rounded-ledger border border-vt-green/50 bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-green hover:border-vt-green hover:bg-vt-mint-tint/40"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                   <span>Join 2027 WhatsApp Channel</span>
                 </a>
                 <a
                   href={FACEBOOK_PAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-ledger border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-white hover:border-vt-green hover:text-vt-green"
+                  className="inline-flex items-center gap-2 rounded-ledger border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-white hover:border-vt-green hover:text-vt-green"
                 >
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-vt-green" />
+                  <FacebookIcon className="h-4 w-4 shrink-0 text-[#1877F2]" />
                   <span>Follow Facebook Page</span>
                 </a>
                 <a
                   href={X_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-ledger border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-white hover:border-vt-green hover:text-vt-green"
+                  className="inline-flex items-center gap-2 rounded-ledger border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-white hover:border-vt-green hover:text-vt-green"
                 >
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-vt-green" />
+                  <XIcon className="h-3.5 w-3.5 shrink-0 text-vt-white" />
                   <span>Follow @votetrace on X</span>
                 </a>
               </div>

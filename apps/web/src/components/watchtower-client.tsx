@@ -23,6 +23,7 @@ import type {
   WatchtowerTargetKey,
 } from "@/lib/watchtower-repo";
 import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL, X_PROFILE_URL } from "@/lib/seo";
+import { FacebookIcon, WhatsAppIcon, XIcon } from "@/components/social-icons";
 
 function statusPillClass(status: string): string {
   switch (status) {
@@ -449,25 +450,28 @@ export function WatchtowerClient({
               href={WHATSAPP_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
             >
-              Join 2027 WhatsApp Channel
+              <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#4ADE80]" />
+              <span>Join 2027 WhatsApp Channel</span>
             </a>
             <a
               href={FACEBOOK_PAGE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
             >
-              Follow Facebook Page
+              <FacebookIcon className="h-4 w-4 shrink-0 text-white" />
+              <span>Follow Facebook Page</span>
             </a>
             <a
               href={X_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
             >
-              Follow @votetrace on X
+              <XIcon className="h-3.5 w-3.5 shrink-0 text-white" />
+              <span>Follow @votetrace on X</span>
             </a>
           </div>
         </div>

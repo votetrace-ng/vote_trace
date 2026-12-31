@@ -4,6 +4,7 @@ import { authRepo } from "@/lib/auth-repo";
 import { ContactFormClient } from "@/components/contact-form-client";
 import { TranslatedPageHeader } from "@/components/translated-page-header";
 import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL, X_PROFILE_URL } from "@/lib/seo";
+import { FacebookIcon, WhatsAppIcon, XIcon } from "@/components/social-icons";
 
 export const dynamic = "force-dynamic";
 
@@ -26,40 +27,43 @@ export default async function ContactPage() {
 
         <div className="grid gap-3 rounded-tile border border-vt-frame bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
-              Official X (Twitter)
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
+              <XIcon className="h-3.5 w-3.5 text-vt-white" />
+              <span>Official X (Twitter)</span>
             </p>
             <a
               href={X_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block font-mono text-xs font-bold text-vt-green hover:underline"
+              className="mt-1 block font-mono text-xs font-bold text-vt-green hover:underline"
             >
               x.com/votetrace &rarr;
             </a>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
-              Official Facebook Page
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
+              <FacebookIcon className="h-3.5 w-3.5 text-[#1877F2]" />
+              <span>Official Facebook Page</span>
             </p>
             <a
               href={FACEBOOK_PAGE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block font-mono text-xs font-bold text-vt-green hover:underline"
+              className="mt-1 block font-mono text-xs font-bold text-vt-green hover:underline"
             >
               facebook.com/votetrace &rarr;
             </a>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
-              2027 WhatsApp Channel
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+              <span>2027 WhatsApp Channel</span>
             </p>
             <a
               href={WHATSAPP_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block font-mono text-xs font-bold text-vt-green hover:underline"
+              className="mt-1 block font-mono text-xs font-bold text-vt-green hover:underline"
             >
               Join Live Readiness Channel &rarr;
             </a>
