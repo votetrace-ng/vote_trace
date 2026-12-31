@@ -9,7 +9,7 @@ export const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029Vb9VvfZKAwEc4T3ed30y";
 export const GITHUB_REPO_URL = "https://github.com/votetrace-ng/vote_trace";
 export const X_PROFILE_URL =
-  process.env.NEXT_PUBLIC_X_URL?.trim() || "https://x.com/votetraceng";
+  process.env.NEXT_PUBLIC_X_URL?.trim() || "https://x.com/votetrace";
 export const FACEBOOK_PAGE_URL =
   process.env.NEXT_PUBLIC_FACEBOOK_URL?.trim() ||
   "https://www.facebook.com/votetrace";
@@ -120,6 +120,8 @@ export function buildPageMetadata(input: {
     },
     twitter: {
       card: "summary_large_image",
+      site: "@votetrace",
+      creator: "@votetrace",
       title: `${input.title} | ${SITE_NAME}`,
       description: input.description,
       images: [ogImg],

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { authRepo } from "@/lib/auth-repo";
 import { ContactFormClient } from "@/components/contact-form-client";
 import { TranslatedPageHeader } from "@/components/translated-page-header";
-import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL } from "@/lib/seo";
+import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL, X_PROFILE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,20 @@ export default async function ContactPage() {
           descriptionKey="contactDesc"
         />
 
-        <div className="grid gap-3 rounded-tile border border-vt-frame bg-white p-5 shadow-sm sm:grid-cols-3">
+        <div className="grid gap-3 rounded-tile border border-vt-frame bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
+              Official X (Twitter)
+            </p>
+            <a
+              href={X_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block font-mono text-xs font-bold text-vt-green hover:underline"
+            >
+              x.com/votetrace &rarr;
+            </a>
+          </div>
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-[1.3px] text-vt-secondary">
               Official Facebook Page

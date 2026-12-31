@@ -22,7 +22,7 @@ import type {
   WatchtowerFileObservationItem,
   WatchtowerTargetKey,
 } from "@/lib/watchtower-repo";
-import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL } from "@/lib/seo";
+import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL, X_PROFILE_URL } from "@/lib/seo";
 
 function statusPillClass(status: string): string {
   switch (status) {
@@ -460,6 +460,14 @@ export function WatchtowerClient({
               className="inline-flex items-center justify-center rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
             >
               Follow Facebook Page
+            </a>
+            <a
+              href={X_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-ledger border border-white/50 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[1.3px] text-white hover:bg-white/10"
+            >
+              Follow @votetrace on X
             </a>
           </div>
         </div>

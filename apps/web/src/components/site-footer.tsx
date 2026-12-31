@@ -5,7 +5,7 @@ import { Globe, MessageCircle } from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { VoteTraceLogo } from "@/components/votetrace-logo";
 import { useLocale } from "@/lib/locale-context";
-import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL } from "@/lib/seo";
+import { FACEBOOK_PAGE_URL, WHATSAPP_CHANNEL_URL, X_PROFILE_URL } from "@/lib/seo";
 
 export function SiteFooter() {
   const { t } = useLocale();
@@ -135,6 +135,15 @@ export function SiteFooter() {
                 >
                   <Globe className="h-3.5 w-3.5 shrink-0 text-vt-green" />
                   <span>Follow Facebook Page</span>
+                </a>
+                <a
+                  href={X_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-ledger border border-vt-frame bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[1.3px] text-vt-white hover:border-vt-green hover:text-vt-green"
+                >
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-vt-green" />
+                  <span>Follow @votetrace on X</span>
                 </a>
               </div>
               <div className="pt-2">
