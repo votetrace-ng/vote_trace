@@ -77,6 +77,7 @@
 | 2026-12-30 | Resilience | `9a01f77` | Added loop-guarded automatic window.location.reload() recovery for Next.js ChunkLoadError in global-error.tsx after fresh Dokploy deployments | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-30 | Watchtower UI | `81f53ca` | Added 3-tab Append-Only Historical Audit Trail (Recent 60s Probes with service filter, Incident History, and Audited IReV Files) to /irev-monitor | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 | 2026-12-31 | SEO Cron Expansion | `17d8970` | Updated PVC guide with INEC's breaking Jan 7, 2027 extension (Downloadable PVC until Jan 15), published Jan 16 Movement/Phone/850-Voter BVAS guide, updated llms.txt, and pinged IndexNow | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
+| 2026-12-31 | Social Lockdown | `4c1a1b9` | Wired live official X account (https://x.com/votetrace, @votetrace) into seo.ts twitter metadata & Organization.sameAs, site-footer.tsx, watchtower-client.tsx, contact/page.tsx, and llms.txt | pnpm.cmd --filter web exec tsc --noEmit passed; pushed to origin/main |
 <!-- TASK_LOG_END -->
 
 ---
