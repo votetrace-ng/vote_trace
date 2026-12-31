@@ -641,13 +641,14 @@ export const governanceRepo = {
       orgType: PartnerOrgType;
       countryCode: string;
       websiteUrl: string | null;
+      logoUrl: string | null;
     }>
   > {
     if (!isSupabaseServiceRoleConfigured()) return [];
     const admin = createSupabaseAdminClient();
     const { data, error } = await admin
       .from("partner_organizations")
-      .select("org_code, name, short_name, org_type, country_code, website_url")
+      .select("org_code, name, short_name, org_type, country_code, website_url, logo_url")
       .eq("status", "ACCREDITED")
       .eq("is_publicly_listed", true)
       .order("name", { ascending: true });
@@ -660,7 +661,67 @@ export const governanceRepo = {
       orgType: r.org_type as PartnerOrgType,
       countryCode: String(r.country_code ?? "NG"),
       websiteUrl: r.website_url ? String(r.website_url) : null,
+      logoUrl: r.logo_url ? String(r.logo_url) : null,
     }));
+  },
+
+  async updatePartnerOrganizationLogo(params: {
+    organizationId: string;
+    logoUrl: string | null;
+    actorUserId: string;
+    actorRole: string;
+  }) {
+    if (!isSupabaseServiceRoleConfigured()) {
+      throw new Error("Live Supabase service role configuration required.");
+    }
+    const cleaned = params.logoUrl ? params.logoUrl.trim() : null;
+    if (cleaned !== null) {
+      const isSafeHttps = /^https:\/\/[^\s]{4,500}$/i.test(cleaned);
+      const isSafeLocal = /^\/partners\/logos\/[a-zA-Z0-9._-]{3,120}$/.test(cleaned);
+      if (!isSafeHttps && !isSafeLocal) {
+        throw new Error(
+          "Logo URL must be a valid https:// image link or an approved /partners/logos/ asset path."
+        );
+      }
+    }
+
+    const admin = createSupabaseAdminClient();
+    if (!canMutateGovernance(params.actorRole)) {
+      const { data: mem } = await admin
+        .from("partner_memberships")
+        .select("member_role, status")
+        .eq("organization_id", params.organizationId)
+        .eq("user_id", params.actorUserId)
+        .eq("status", "ACTIVE")
+        .maybeSingle();
+      if (!mem || mem.member_role !== "ORG_ADMIN") {
+        throw new Error("Forbidden: Organization Admin or Platform Admin required.");
+      }
+    }
+
+    const { data, error } = await admin
+      .from("partner_organizations")
+      .update({ logo_url: cleaned })
+      .eq("id", params.organizationId)
+      .select("id, org_code, name, logo_url")
+      .single();
+
+    if (error) throw new Error(error.message);
+
+    await appendAuditEvent({
+      actorUserId: params.actorUserId,
+      actorType: params.actorRole,
+      entityTable: "partner_organizations",
+      entityId: String(data.id),
+      action: "PARTNER_LOGO_UPDATED",
+      newState: { orgCode: data.org_code, logoUrl: data.logo_url },
+    });
+
+    return {
+      organizationId: String(data.id),
+      orgCode: String(data.org_code),
+      logoUrl: data.logo_url ? String(data.logo_url) : null,
+    };
   },
 
   async requestPartnerAccreditation(params: {

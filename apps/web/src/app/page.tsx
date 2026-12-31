@@ -1,12 +1,14 @@
 import { electoralRepo } from "@/lib/electoral-repo";
+import { governanceRepo } from "@/lib/governance-repo";
 import { LandingContent } from "@/components/landing-content";
 
 export default async function LandingPage() {
   const meta = electoralRepo.getMetadata();
-  const [states, parties, elections] = await Promise.all([
+  const [states, parties, elections, publicPartners] = await Promise.all([
     electoralRepo.getStatesLive(),
     electoralRepo.getPoliticalPartiesLive(),
     electoralRepo.getElectionsLive(),
+    governanceRepo.listPublicAccreditedPartners().catch(() => []),
   ]);
 
   const zoneRollups = Array.from(
@@ -58,6 +60,7 @@ export default async function LandingPage() {
       partyCount={parties.length}
       categoryLabels={categoryLabels}
       zoneRollups={zoneRollups}
+      publicPartners={publicPartners}
     />
   );
 }

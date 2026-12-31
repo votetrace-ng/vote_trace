@@ -49,6 +49,7 @@ interface PartnerPortalClientProps {
     orgType: PartnerOrgType;
     countryCode: string;
     websiteUrl: string | null;
+    logoUrl?: string | null;
   }>;
   states: Array<{ id: number; name: string; geopoliticalZone: string }>;
   parties: Array<{ id: number; acronym: string; name: string }>;
@@ -111,6 +112,38 @@ export function PartnerPortalClient({
 
   const [wsNotice, setWsNotice] = useState<string | null>(null);
   const [wsError, setWsError] = useState<string | null>(null);
+  const [logoInput, setLogoInput] = useState("");
+  const [savingLogo, setSavingLogo] = useState(false);
+
+  async function handleSaveOrgLogo(e: React.FormEvent) {
+    e.preventDefault();
+    if (!activeOrg) return;
+    setSavingLogo(true);
+    setWsError(null);
+    setWsNotice(null);
+    try {
+      const res = await fetch("/api/v1/partner/organization/logo", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          organizationId: activeOrg.id,
+          logoUrl: logoInput.trim() || null,
+        }),
+      });
+      const j = await res.json();
+      if (!res.ok || !j?.ok) {
+        setWsError(j?.error || "Unable to update organization logo.");
+      } else {
+        setWsNotice(
+          "Organization logo saved! It is now featured on the VoteTrace Nigeria homepage and partner directory."
+        );
+      }
+    } catch {
+      setWsError("Network error while saving logo.");
+    } finally {
+      setSavingLogo(false);
+    }
+  }
 
   async function handleAccreditationRequest(e: React.FormEvent) {
     e.preventDefault();
@@ -330,6 +363,33 @@ export function PartnerPortalClient({
             <div className="rounded-feature border border-red-400 bg-red-50 px-4 py-3 text-sm text-red-900">
               {wsError}
             </div>
+          )}
+
+          {workspace?.myMemberRole === "ORG_ADMIN" && (
+            <form
+              onSubmit={handleSaveOrgLogo}
+              className="flex flex-col gap-2.5 rounded-ledger border border-vt-frame bg-white p-4 sm:flex-row sm:items-end"
+            >
+              <div className="flex-1">
+                <label className="block font-mono text-[10px] font-bold uppercase tracking-[1.2px] text-vt-green">
+                  Official Organization Logo URL (Featured on Homepage)
+                </label>
+                <input
+                  type="url"
+                  value={logoInput}
+                  onChange={(e) => setLogoInput(e.target.value)}
+                  placeholder="https://your-organization.org/logo.png"
+                  className="mt-1.5 w-full rounded-ledger border border-vt-frame bg-vt-slate/40 px-3 py-2 font-mono text-xs text-vt-white focus:border-vt-green focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={savingLogo}
+                className="vt-btn-primary whitespace-nowrap text-xs disabled:opacity-60"
+              >
+                {savingLogo ? "SAVING LOGO..." : "SAVE HOMEPAGE LOGO"}
+              </button>
+            </form>
           )}
 
           {/* 1. Mission Watchlist + Briefing Builder */}
@@ -863,15 +923,27 @@ export function PartnerPortalClient({
               {publicPartners.map((p) => (
                 <li
                   key={p.orgCode}
-                  className="rounded-ledger border border-vt-frame p-3 text-xs"
+                  className="flex items-center gap-3 rounded-ledger border border-vt-frame p-3 text-xs"
                 >
-                  <p className="font-sans text-sm font-bold text-vt-white">
-                    {p.name}
-                  </p>
-                  <p className="font-mono text-[11px] uppercase text-vt-secondary">
-                    {PARTNER_ORG_TYPE_LABELS[p.orgType]} | {p.countryCode} |{" "}
-                    {p.orgCode}
-                  </p>
+                  {p.logoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={p.logoUrl}
+                      alt={`${p.name} logo`}
+                      width={36}
+                      height={36}
+                      className="h-9 w-9 shrink-0 rounded border border-vt-frame bg-white object-contain p-0.5"
+                    />
+                  ) : null}
+                  <div className="min-w-0">
+                    <p className="truncate font-sans text-sm font-bold text-vt-white">
+                      {p.name}
+                    </p>
+                    <p className="font-mono text-[11px] uppercase text-vt-secondary">
+                      {PARTNER_ORG_TYPE_LABELS[p.orgType]} | {p.countryCode} |{" "}
+                      {p.orgCode}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>

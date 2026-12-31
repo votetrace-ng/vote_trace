@@ -76,6 +76,15 @@ export interface LandingContentProps {
     wards: number;
     pus: number;
   }>;
+  publicPartners?: Array<{
+    orgCode: string;
+    name: string;
+    shortName: string;
+    orgType: string;
+    countryCode: string;
+    websiteUrl: string | null;
+    logoUrl: string | null;
+  }>;
 }
 
 export function LandingContent({
@@ -86,6 +95,7 @@ export function LandingContent({
   partyCount,
   categoryLabels,
   zoneRollups,
+  publicPartners = [],
 }: LandingContentProps) {
   const { t } = useLocale();
 
@@ -441,6 +451,100 @@ export function LandingContent({
 
       {/* 5. UN SDG IMPACT ALIGNMENT */}
       <SdgAlignmentSection />
+
+      {/* 5B. ACCREDITED CIVIC & OBSERVER PARTNERS LOGO SHOWCASE */}
+      <section
+        aria-labelledby="accredited-partners-heading"
+        className="border-t border-vt-frame bg-white"
+      >
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-12">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="vt-mono-label text-vt-green">
+                Accredited Civic &amp; Observer Network
+              </span>
+              <h2
+                id="accredited-partners-heading"
+                className="mt-2 font-sans text-2xl font-bold text-vt-white sm:text-3xl"
+              >
+                Partner Organizations Protecting 2027 Election Integrity
+              </h2>
+            </div>
+            <Link
+              href="/partners"
+              className="vt-link vt-mono-label text-vt-green"
+            >
+              Onboard Your Organization &rarr;
+            </Link>
+          </div>
+
+          {publicPartners.length > 0 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {publicPartners.map((partner) => {
+                const initials = partner.shortName
+                  .split(/\s+/)
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 3)
+                  .toUpperCase();
+                const cardInner = (
+                  <div className="flex h-full flex-col justify-between rounded-tile border border-vt-frame bg-vt-slate/30 p-5 transition-colors duration-150 hover:border-vt-green hover:bg-white">
+                    <div className="flex items-center gap-3.5">
+                      {partner.logoUrl ? (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-ledger border border-vt-frame bg-white p-1.5">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={partner.logoUrl}
+                            alt={`${partner.name} logo`}
+                            width={48}
+                            height={48}
+                            className="max-h-10 max-w-10 object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-ledger border border-vt-green/30 bg-vt-mint-tint/60 font-mono text-xs font-bold text-vt-green">
+                          {initials}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="truncate font-sans text-sm font-bold text-vt-white">
+                          {partner.shortName}
+                        </p>
+                        <p className="font-mono text-[10px] uppercase tracking-[1.1px] text-vt-secondary">
+                          {partner.orgType.replaceAll("_", " ")}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-3 line-clamp-2 font-sans text-xs text-vt-muted">
+                      {partner.name}
+                    </p>
+                  </div>
+                );
+
+                return partner.websiteUrl ? (
+                  <a
+                    key={partner.orgCode}
+                    href={partner.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block"
+                  >
+                    {cardInner}
+                  </a>
+                ) : (
+                  <div key={partner.orgCode}>{cardInner}</div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-tile border border-vt-frame bg-vt-slate/30 p-6">
+              <p className="font-sans text-sm text-vt-muted">
+                Accredited Nigerian civil society organizations, community networks, and observer missions appear here automatically the moment they activate their Partner Portal.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* 6. INFRASTRUCTURE & RELIABILITY SPONSORS */}
       <section
